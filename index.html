@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Cassidy Cosmetic — KPI Portal</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#2a1322;--ink2:#3d1d31;--teal:#9d3d63;--gold:#c89b46;--gold2:#edca7e;
+  --paper:#f7f0ea;--bg:#f4eef1;--card:#fff;--text:#2a1c24;--mist:#8a7680;
+  --line:#ece3e7;--green:#2e9e6b;--amber:#e0992f;--red:#d4593f;--sb:248px;
+}
+body{font-family:'Outfit',system-ui,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.hidden{display:none!important}
+
+/* ============ LOGIN ============ */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--ink);position:relative;overflow:hidden}
+#login::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(ellipse 70% 50% at 15% 0%,rgba(27,107,107,.25) 0%,transparent 55%),
+  radial-gradient(ellipse 50% 70% at 95% 100%,rgba(212,168,67,.12) 0%,transparent 60%)}
+#login::after{content:'';position:fixed;top:-280px;right:-180px;width:620px;height:620px;
+  border:1px solid rgba(212,168,67,.12);border-radius:50%;box-shadow:0 0 0 60px rgba(212,168,67,.04)}
+.lwrap{display:flex;width:920px;max-width:95vw;min-height:560px;border-radius:24px;overflow:hidden;
+  position:relative;z-index:2;box-shadow:0 50px 120px rgba(0,0,0,.55)}
+.lleft{flex:1.05;background:linear-gradient(155deg,var(--ink2),#0a1b25);padding:54px 46px;
+  display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;
+  border-right:1px solid rgba(212,168,67,.18)}
+.lleft::before{content:'';position:absolute;bottom:-90px;left:-90px;width:340px;height:340px;
+  border:46px solid rgba(27,107,107,.10);border-radius:50%}
+.brand{display:flex;align-items:center;gap:14px;position:relative;z-index:2}
+.logo{width:50px;height:50px;border-radius:13px;flex-shrink:0;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;color:var(--ink);font-family:Georgia,serif}
+.bname{color:var(--paper);font-size:19px;font-weight:700;line-height:1.15;font-family:Georgia,serif}
+.bsub{color:var(--mist);font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-top:3px}
+.headline{color:var(--paper);font-size:38px;line-height:1.25;font-weight:700;position:relative;z-index:2;font-family:Georgia,serif}
+.headline em{color:var(--gold);font-style:normal}
+.desc{color:var(--mist);font-size:14px;line-height:1.75;margin-top:18px;max-width:330px;position:relative;z-index:2}
+.lstats{display:flex;gap:28px;margin-top:34px;position:relative;z-index:2}
+.lstat .n{color:var(--gold);font-size:30px;font-weight:700;font-family:Georgia,serif}
+.lstat .l{color:var(--mist);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.lfoot{color:rgba(143,163,173,.6);font-size:10px;letter-spacing:2px;position:relative;z-index:2}
+.lright{width:400px;background:var(--paper);padding:56px 46px;display:flex;flex-direction:column;justify-content:center}
+.lrt{font-size:28px;color:var(--ink);font-weight:700;font-family:Georgia,serif}
+.lrsub{color:var(--mist);font-size:13px;margin-top:5px;margin-bottom:34px}
+label{display:block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+.fg{margin-bottom:20px}
+.lright input{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:11px;font-size:14px;color:var(--ink);background:#fff;outline:none;transition:.2s;font-family:inherit}
+.lright input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,168,67,.14)}
+.btn{width:100%;padding:15px;margin-top:6px;border:none;border-radius:11px;cursor:pointer;font-size:15px;font-weight:600;
+  letter-spacing:.3px;background:linear-gradient(135deg,var(--ink),var(--teal));color:#fff;transition:.25s;font-family:inherit}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(12,31,44,.35)}
+.err{background:#fcecec;border:1px solid #f3c0c0;color:#c0392b;padding:11px 15px;border-radius:9px;font-size:13px;margin-top:14px;display:none}
+.err.show{display:block}
+.hint{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);font-size:11px;color:var(--mist);text-align:center;line-height:1.7}
+
+/* ============ SHARED TOP ============ */
+.top{background:var(--ink);padding:15px 30px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;gap:14px;flex-wrap:wrap}
+.tb{display:flex;align-items:center;gap:12px}
+.tlogo{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--ink);font-size:17px;font-family:Georgia,serif}
+.tname{color:var(--paper);font-size:17px;font-family:Georgia,serif}
+.tr{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.deptbadge{background:rgba(212,168,67,.18);border:1px solid rgba(212,168,67,.4);color:var(--gold2);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600}
+.uname{color:rgba(244,239,230,.7);font-size:13px}
+.bout{background:rgba(212,89,63,.18);border:1px solid rgba(212,89,63,.4);color:#f0a090;padding:7px 15px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.bout:hover{background:rgba(212,89,63,.3)}
+
+/* ============ EMPLOYEE ============ */
+.wrap{max-width:1080px;margin:0 auto;padding:28px 30px}
+.head h1{font-size:28px;color:var(--ink);font-family:Georgia,serif}
+.head p{color:var(--mist);font-size:14px;margin-top:5px}
+.mbar{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px 20px;margin:22px 0;flex-wrap:wrap}
+.mbar label{display:inline;font-size:13px;font-weight:600;color:var(--ink);margin:0}
+select{padding:10px 16px;border:1.5px solid var(--line);border-radius:9px;font-size:14px;background:#fff;cursor:pointer;outline:none;color:var(--ink);font-weight:500;font-family:inherit}
+select:focus{border-color:var(--gold)}
+.submit-tag{margin-left:auto;font-size:12px;padding:6px 12px;border-radius:20px}
+.tag-yes{background:#e7f5ee;color:var(--green);font-weight:600}
+.tag-no{background:#fdf3e7;color:var(--amber);font-weight:600}
+.hero{background:linear-gradient(150deg,var(--ink),var(--teal) 130%);border-radius:18px;padding:26px 30px;margin-bottom:24px;display:flex;align-items:center;gap:36px;color:#fff;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;right:-60px;top:-60px;width:260px;height:260px;border:40px solid rgba(212,168,67,.07);border-radius:50%}
+.ring{position:relative;width:130px;height:130px;flex-shrink:0}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .num b{font-size:34px;color:var(--gold2);font-family:Georgia,serif}
+.ring .num span{font-size:11px;opacity:.7;letter-spacing:1px}
+.hero-info{flex:1;z-index:2}
+.hero-info .lbl{font-size:12px;opacity:.65;text-transform:uppercase;letter-spacing:1.5px}
+.hero-info .st{font-size:24px;margin-top:4px;font-family:Georgia,serif}
+.hero-info .sub{font-size:13px;opacity:.8;margin-top:8px;line-height:1.6}
+.statuspill{display:inline-block;margin-top:12px;padding:6px 16px;border-radius:22px;font-size:13px;font-weight:600}
+.sp-green{background:rgba(46,158,107,.25);color:#7fe0b0}.sp-amber{background:rgba(224,153,47,.25);color:#f2c98a}.sp-red{background:rgba(212,89,63,.25);color:#f0a392}
+.kpi-card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.kpi-tp{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;gap:16px;flex-wrap:wrap}
+.kpi-meta{flex:1;min-width:200px}
+.kpi-name{font-weight:600;font-size:15px;color:var(--ink)}
+.kpi-method{font-size:12px;color:var(--mist);margin-top:3px}
+.kpi-tgt{font-size:12px;color:var(--teal);font-weight:600;margin-top:5px}
+.kpi-entry{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.entry-box{text-align:center}
+.entry-box label{font-size:10px;color:var(--mist);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px}
+input[type=number]{width:110px;padding:11px;border:1.5px solid var(--line);border-radius:9px;font-size:17px;font-weight:700;text-align:center;color:var(--ink);background:#fbfaf7;outline:none;transition:.2s;font-family:inherit}
+input[type=number]:focus{border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px rgba(212,168,67,.12)}
+.score-box{text-align:center;min-width:80px}
+.score-box .v{font-size:24px;font-weight:600;font-family:Georgia,serif}
+.score-box .of{font-size:11px;color:var(--mist)}
+.kstatus{padding:4px 11px;border-radius:18px;font-size:11px;font-weight:600;white-space:nowrap}
+.ks-green{background:#e7f5ee;color:var(--green)}.ks-amber{background:#fdf3e7;color:var(--amber)}.ks-red{background:#fbe9e5;color:var(--red)}.ks-gray{background:#eef1f0;color:var(--mist)}
+.kpi-bar{height:5px;background:var(--line)}
+.kpi-fill{height:100%;transition:width .4s}
+.sugg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:22px 0}
+.sugg h3{font-size:17px;color:var(--ink);margin-bottom:4px;font-family:Georgia,serif}
+.sugg p{font-size:13px;color:var(--mist);margin-bottom:12px}
+textarea{width:100%;min-height:90px;padding:14px;border:1.5px solid var(--line);border-radius:10px;font-size:14px;color:var(--ink);background:#fbfaf7;outline:none;resize:vertical;line-height:1.6;font-family:inherit}
+textarea:focus{border-color:var(--gold);background:#fff}
+.savebar{display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--ink);border-radius:14px;padding:18px 24px;flex-wrap:wrap}
+.savebar .t{color:var(--paper);font-weight:600;font-size:15px}
+.savebar .s{color:rgba(244,239,230,.6);font-size:12px;margin-top:3px}
+.bsave{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink);border:none;padding:14px 30px;border-radius:11px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s;font-family:inherit}
+.bsave:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(212,168,67,.4)}
+.saved{background:#e7f5ee;border:1px solid #aedcc4;color:var(--green);padding:12px 18px;border-radius:10px;font-size:14px;font-weight:600;margin-top:14px;display:none}
+.saved.show{display:block;animation:pop .3s}
+@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:scale(1);opacity:1}}
+.hcard{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:26px;overflow:hidden}
+.hch{padding:18px 22px;border-bottom:1px solid var(--line);font-size:17px;color:var(--ink);font-family:Georgia,serif}
+table{width:100%;border-collapse:collapse}
+th{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mist);text-align:left;padding:11px 22px;border-bottom:1px solid var(--line)}
+td{padding:13px 22px;font-size:13px;border-bottom:1px solid #f3f6f5}
+tr:last-child td{border-bottom:none}
+.mini-pill{padding:3px 10px;border-radius:14px;font-size:11px;font-weight:600}
+
+.kpi-cardhead{display:flex;align-items:flex-start;justify-content:space-between;padding:16px 20px 10px;gap:16px;flex-wrap:wrap}
+.kpi-calcbox{background:#faf8f3;border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:200px}
+.calc-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.calc-lbl{font-size:10px;color:var(--mist);text-transform:uppercase;letter-spacing:.5px}
+.calc-val{font-size:18px;font-weight:700;color:var(--ink);font-family:Georgia,serif;margin-left:auto}
+.calc-score{font-size:18px;font-weight:700;font-family:Georgia,serif;margin-left:auto;color:var(--mist)}
+.calc-unit{font-size:11px;color:var(--mist);min-width:34px;text-align:right}
+.raw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:6px 20px 16px}
+.raw-field label{display:block;font-size:11px;color:var(--text);font-weight:500;margin-bottom:5px;text-transform:none;letter-spacing:0}
+.raw-in{display:flex;align-items:center;gap:6px}
+.raw-in input{flex:1;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;font-size:15px;font-weight:600;color:var(--ink);background:#fbfaf7;outline:none;font-family:inherit}
+.raw-in input:focus{border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(212,168,67,.12)}
+.raw-unit{font-size:11px;color:var(--mist);min-width:30px}
+.top2{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:24px}
+.topcard{border-radius:14px;padding:20px 22px;color:#fff;position:relative;overflow:hidden}
+.topcard.good{background:linear-gradient(135deg,#2e8f6b,#2e9e6b)}
+.topcard.bad{background:linear-gradient(135deg,#a8432f,#d4593f)}
+.topcard .tl{font-size:11px;opacity:.8;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px}
+.topcard .tn{font-size:22px;font-weight:700;font-family:Georgia,serif}
+.topcard .ts{font-size:13px;opacity:.9;margin-top:6px}
+.topcard .tbig{position:absolute;right:18px;top:14px;font-size:40px;font-weight:700;font-family:Georgia,serif;opacity:.9}
+@media(max-width:700px){.top2{grid-template-columns:1fr}.kpi-calcbox{min-width:100%}}
+.sumgrid{display:grid;gap:12px}
+.sumrow label{display:block;font-size:12px;font-weight:600;color:var(--ink);margin-bottom:5px;text-transform:none;letter-spacing:0}
+.sumrow input{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:9px;font-size:14px;color:var(--ink);background:#fbfaf7;outline:none;font-family:inherit}
+.sumrow input:focus{border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(212,168,67,.12)}
+.gtable{width:100%;border-collapse:collapse;min-width:640px}
+.gtable th{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--mist);text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);background:#faf8f3}
+.gtable td{padding:10px 14px;font-size:12px;border-bottom:1px solid #f3f6f5;vertical-align:top;line-height:1.45}
+.gtable tr:last-child td{border-bottom:none}
+.gtable .gk{font-weight:600;color:var(--ink);white-space:nowrap}
+.grem{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600;white-space:nowrap}
+.grem-up{background:#e7f5ee;color:var(--green)}.grem-down{background:#fdf3e7;color:var(--amber)}
+.smbox{margin-top:10px}
+.smline{display:flex;gap:8px;padding:6px 0;font-size:13px;border-bottom:1px solid #f3f6f5}
+.smline:last-child{border-bottom:none}
+.smq{color:var(--mist);min-width:210px;font-weight:500}
+.smv{color:var(--ink);font-weight:500;flex:1}
+/* ============ CEO ============ */
+#ceo{display:flex;min-height:100vh}
+.sb{width:var(--sb);background:var(--ink);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:100;overflow-y:auto}
+.sblogo{padding:22px 20px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:11px}
+.sblogo .lg{width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--ink);font-size:18px;font-family:Georgia,serif}
+.sblogo .nm{color:var(--paper);font-size:15px;line-height:1.15;font-family:Georgia,serif}
+.sblogo .sub{color:rgba(244,239,230,.35);font-size:9px;letter-spacing:2px;text-transform:uppercase}
+.sbuser{padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.06)}
+.ub{background:rgba(212,168,67,.13);border:1px solid rgba(212,168,67,.3);border-radius:9px;padding:11px 13px}
+.ub .r{color:var(--gold2);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700}
+.ub .n{color:#fff;font-size:14px;font-weight:600;margin-top:2px}
+.nav{padding:14px 12px;flex:1}
+.nlbl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.25);padding:0 10px;margin:14px 0 6px}
+.ni{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:9px;color:rgba(244,239,230,.55);font-size:13px;font-weight:500;cursor:pointer;transition:.18s;margin-bottom:2px}
+.ni:hover{background:rgba(255,255,255,.07);color:#fff}
+.ni.active{background:rgba(212,168,67,.16);color:var(--gold2)}
+.ni .ic{width:20px;text-align:center;font-size:15px}
+.sbbot{padding:14px 12px;border-top:1px solid rgba(255,255,255,.06)}
+.cmain{margin-left:var(--sb);flex:1;display:flex;flex-direction:column;min-width:0}
+.ctop{background:var(--card);border-bottom:1px solid var(--line);padding:15px 30px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;gap:14px;flex-wrap:wrap}
+.cttl{font-size:21px;color:var(--ink);font-family:Georgia,serif}
+.cctrls{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.ccontent{padding:26px 30px}
+.pstrip{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:10px}
+.pstrip .lbl{font-size:11px;color:var(--mist);text-transform:uppercase;letter-spacing:1.2px}
+.pstrip .big{font-size:24px;color:var(--ink);margin-top:2px;font-family:Georgia,serif}
+.kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:24px}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:19px 21px;position:relative;overflow:hidden}
+.kc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--ac,var(--gold))}
+.kc.green::before{--ac:var(--green)}.kc.amber::before{--ac:var(--amber)}.kc.red::before{--ac:var(--red)}
+.kc .l{font-size:11px;font-weight:600;color:var(--mist);text-transform:uppercase;letter-spacing:.8px;margin-bottom:9px}
+.kc .v{font-size:30px;font-weight:600;color:var(--ink);line-height:1;font-family:Georgia,serif}
+.kc .v small{font-size:14px;color:var(--mist);font-family:inherit}
+.kc .s{font-size:12px;color:var(--mist);margin-top:8px}
+.cols{display:grid;grid-template-columns:1.45fr 1fr;gap:20px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ch{padding:17px 22px 13px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.ct{font-size:16px;color:var(--ink);font-family:Georgia,serif}
+.cb{padding:18px 22px}
+.dept-row{cursor:pointer;transition:.15s}
+.dept-row:hover{background:#faf8f3}
+.sbar{display:flex;align-items:center;gap:9px}
+.strack{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden;min-width:60px}
+.sfill{height:100%;border-radius:3px;transition:width .5s}
+.snum{font-weight:700;font-size:14px;width:42px;text-align:right;font-family:Georgia,serif}
+.pill{padding:3px 10px;border-radius:14px;font-size:11px;font-weight:600;white-space:nowrap}
+.p-green{background:#e7f5ee;color:var(--green)}.p-amber{background:#fdf3e7;color:var(--amber)}.p-red{background:#fbe9e5;color:var(--red)}.p-gray{background:#eef1f0;color:var(--mist)}
+.empty{color:var(--mist);font-size:13px;text-align:center;padding:24px}
+.sugg-item{padding:13px 0;border-bottom:1px solid #f3f6f5}
+.sugg-item:last-child{border-bottom:none}
+.sugg-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.sugg-dept{font-weight:600;font-size:13px;color:var(--ink)}
+.sugg-txt{font-size:13px;color:var(--text);line-height:1.55;background:#faf8f3;padding:10px 13px;border-radius:8px;border-left:3px solid var(--gold)}
+.modal{position:fixed;inset:0;background:rgba(12,31,44,.6);display:none;align-items:center;justify-content:center;z-index:200;padding:24px}
+.modal.show{display:flex}
+.mbox{background:var(--card);border-radius:16px;max-width:620px;width:100%;max-height:85vh;overflow-y:auto}
+.mh{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--card)}
+.mh .t{font-size:19px;color:var(--ink);font-family:Georgia,serif}
+.mclose{background:none;border:none;font-size:24px;cursor:pointer;color:var(--mist);line-height:1}
+.mb{padding:20px 24px}
+.dd-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f3f6f5;gap:14px}
+.dd-row:last-child{border-bottom:none}
+.dd-name{font-weight:600;font-size:14px;color:var(--ink)}
+.dd-method{font-size:11px;color:var(--mist);margin-top:2px}
+.dd-vals{display:flex;gap:18px;align-items:center;text-align:center}
+.dd-v .n{font-size:18px;font-weight:600;font-family:Georgia,serif}
+.dd-v .l{font-size:9px;color:var(--mist);text-transform:uppercase;letter-spacing:.5px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:200px;padding-top:10px}
+.barwrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.bar{width:100%;border-radius:4px 4px 0 0;transition:height .5s;min-height:2px}
+.barlbl{font-size:9px;color:var(--mist)}
+.barval{font-size:10px;font-weight:700;color:var(--ink)}
+.wm{position:fixed;bottom:16px;right:20px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(0,0,0,.08);pointer-events:none;z-index:5}
+@media(max-width:980px){.kgrid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}}
+@media(max-width:720px){.lleft{display:none}.lright{width:100%}#ceo{flex-direction:column}.sb{position:static;width:100%;flex-direction:row;overflow-x:auto}.cmain{margin-left:0}.nav{display:none}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div id="login">
+  <div class="lwrap">
+    <div class="lleft">
+      <div class="brand"><div class="logo">C</div><div><div class="bname">Cassidy Cosmetic</div><div class="bsub">Cosmetic Co.</div></div></div>
+      <div>
+        <div class="headline">Every Department.<br><em>Every Month.</em><br>One Dashboard.</div>
+        <div class="desc">Every team logs its monthly KPIs. The founder sees brand performance update live — on track or off track, at a glance.</div>
+        <div class="lstats">
+          <div class="lstat"><div class="n">16</div><div class="l">Departments</div></div>
+          <div class="lstat"><div class="n">🔎</div><div class="l">Audited</div></div>
+          <div class="lstat"><div class="n">🔐</div><div class="l">OTP Secured</div></div>
+        </div>
+      </div>
+      <div class="lfoot">CONFIDENTIAL · INTERNAL SYSTEM · UNAUTHORISED ACCESS PROHIBITED</div>
+    </div>
+    <div class="lright">
+      <div class="lrt">Sign In</div>
+      <div class="lrsub">Enter your department login</div>
+      <div class="fg"><label>User ID</label><input id="uid" placeholder="e.g. website / ceo" autocomplete="username" autofocus/></div>
+      <div class="fg"><label>Password</label><input id="upass" type="password" placeholder="Your password" autocomplete="current-password"/></div>
+      <button class="btn" onclick="doLogin()">Enter Portal →</button>
+      <div class="err" id="loginErr">Wrong ID or password. Please check and try again.</div>
+      <div class="hint">Cassidy Cosmetic<br>Need a login? Contact the CEO office.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= EMPLOYEE ================= -->
+<div id="emp" class="hidden">
+  <div class="top">
+    <div class="tb"><div class="tlogo">C</div><div class="tname">Cassidy Cosmetic</div></div>
+    <div class="tr"><span class="uname" id="empUname">—</span><span class="deptbadge" id="empBadge">—</span><button class="bout" onclick="logout()">Sign Out</button></div>
+  </div>
+  <div class="wrap">
+    <div class="head"><h1 id="empTitle">KPI Data Entry</h1><p>Select a month, enter your actuals, and your score auto-calculates. Saving syncs instantly to the CEO dashboard.</p></div>
+    <div class="mbar">
+      <label>📅 Reporting Month:</label>
+      <select id="empMonth" onchange="clearDirty();empLoad()"></select>
+      <span style="font-size:13px;color:var(--mist)" id="empFY"></span>
+      <span class="submit-tag" id="empTag"></span>
+    </div>
+    <div class="hero">
+      <div class="ring">
+        <svg width="130" height="130"><circle cx="65" cy="65" r="56" stroke="rgba(255,255,255,.12)" stroke-width="11" fill="none"/>
+          <circle id="empRing" cx="65" cy="65" r="56" stroke="var(--gold)" stroke-width="11" fill="none" stroke-linecap="round" stroke-dasharray="351.86" stroke-dashoffset="351.86"/></svg>
+        <div class="num"><b id="empRingScore">0</b><span>/ 100</span></div>
+      </div>
+      <div class="hero-info"><div class="lbl">Department KPI Score</div><div class="st" id="empHeroDept">—</div>
+        <div class="sub" id="empHeroSub">Enter your KPI actuals below.</div>
+        <div class="statuspill sp-red" id="empHeroStatus">🔴 NO DATA YET</div></div>
+    </div>
+    <div id="empLockBanner"></div>
+    <div id="empKpis"></div>
+    <div class="hcard" style="margin-bottom:18px"><div class="hch">📋 Monthly KPI Scorecard</div>
+      <div id="empSummary" style="overflow-x:auto"></div></div>
+    <div class="hcard" style="margin-bottom:24px"><div class="hch">📌 KPI Data Sources &amp; Calculation Methods <span style="font-size:12px;color:var(--mist);font-weight:400">(Manager Reference)</span></div>
+      <div id="empGuide" style="overflow-x:auto"></div></div>
+    <div class="sugg"><h3>📋 Monthly Department Summary</h3><p>Fill this short structured summary for the CEO &amp; Director (same format as your Excel HOD sheet).</p>
+      <div class="sumgrid">
+        <div class="sumrow"><label>1. Key Achievement this Month</label><input type="text" id="sm_ach" placeholder="One line..."/></div>
+        <div class="sumrow"><label>2. Major Deviation / Shortfall</label><input type="text" id="sm_dev" placeholder="NO / describe..."/></div>
+        <div class="sumrow"><label>3. Root Cause (1 line)</label><input type="text" id="sm_root" placeholder="N/A / reason..."/></div>
+        <div class="sumrow"><label>4. Risk for Next Month</label><input type="text" id="sm_risk" placeholder="NO / risk..."/></div>
+        <div class="sumrow"><label>5. Support Needed from CEO / Director</label><input type="text" id="sm_sup" placeholder="NO / request..."/></div>
+      </div></div>
+    <div class="savebar"><div><div class="t">Ready to submit your monthly KPIs?</div><div class="s">First submission saves freely. Editing an already-submitted month needs a Director/Auditor OTP.</div>
+        <div id="empOtpWrap" style="margin-top:12px;display:none"><label style="font-size:11px;color:var(--gold2);text-transform:uppercase;letter-spacing:.8px">🔐 Director / Auditor OTP (to edit past data)</label>
+          <input type="text" id="empOtp" maxlength="6" placeholder="6-digit code" style="margin-top:5px;width:160px;padding:10px 12px;border:1.5px solid var(--gold);border-radius:8px;font-size:15px;font-weight:700;letter-spacing:3px;text-align:center;background:#fff;outline:none;font-family:inherit"/></div>
+        <div id="empOtpMsg" style="display:none;margin-top:10px;background:#fdecea;border:1px solid #f3c0bb;color:#c0392b;padding:9px 13px;border-radius:8px;font-size:13px;max-width:420px"></div>
+      </div>
+      <button class="bsave" onclick="empSave()">💾 Save &amp; Sync</button></div>
+    <div class="saved" id="empSaved">✅ Saved! Your scores and note are now live on the CEO dashboard.</div>
+
+    <div class="hcard" style="margin-top:24px"><div class="hch">🔎 Auditor Findings — <span id="empAudMonth"></span></div>
+      <div id="empAudit" style="padding:6px 6px"></div></div>
+
+    <div class="hcard"><div class="hch">📈 My Monthly Performance — <span id="empFY2"></span></div>
+      <div id="empChart" style="padding:14px 18px 4px"></div>
+      <table><thead><tr><th>Month</th><th>Score</th><th>Status</th><th>Submitted</th></tr></thead><tbody id="empHist"></tbody></table></div>
+
+    <div class="hcard"><div class="hch">🧾 Transaction Log — every entry &amp; edit (visible to CEO too)</div>
+      <div id="empTxLog" style="overflow-x:auto"></div></div>
+  </div>
+</div>
+
+<!-- ================= CEO ================= -->
+<div id="ceo" class="hidden">
+  <aside class="sb">
+    <div class="sblogo"><div class="lg">C</div><div><div class="nm">Cassidy</div><div class="sub">Cosmetic</div></div></div>
+    <div class="sbuser"><div class="ub"><div class="r">⚡ CEO · ADMIN</div><div class="n" id="ceoName">—</div></div></div>
+    <div class="nav">
+      <div class="nlbl">Dashboard</div>
+      <div class="ni active" data-v="overview" onclick="ceoSetView('overview')"><span class="ic">📊</span>Company Overview</div>
+      <div class="ni" data-v="depts" onclick="ceoSetView('depts')"><span class="ic">🏢</span>All Departments</div>
+      <div class="ni" data-v="suggest" onclick="ceoSetView('suggest')"><span class="ic">💡</span>Suggestions Inbox</div>
+      <div class="nlbl">Governance</div>
+      <div class="ni" data-v="audit" onclick="ceoSetView('audit')"><span class="ic">🔎</span>Audit Reports</div>
+      <div class="ni" data-v="txlog" onclick="ceoSetView('txlog')"><span class="ic">🧾</span>Transaction Log</div>
+      <div class="ni" data-v="admin" onclick="ceoSetView('admin')"><span class="ic">🛠️</span>Admin Panel</div>
+      <div class="ni" data-v="kpiedit" onclick="ceoSetView('kpiedit')"><span class="ic">✏️</span>KPI Editor</div>
+      <div class="ni" data-v="dataio" onclick="ceoSetView('dataio')"><span class="ic">📥</span>Excel Import / Export</div>
+      <div class="nlbl">Reports</div>
+      <div class="ni" data-v="trend" onclick="ceoSetView('trend')"><span class="ic">📈</span>Yearly Trend</div>
+    </div>
+    <div class="sbbot"><button class="bout" onclick="logout()">🚪 Sign Out</button></div>
+  </aside>
+  <div class="cmain">
+    <div class="ctop">
+      <div class="cttl" id="ceoTtl">Company Overview</div>
+      <div class="cctrls">
+        <select id="ceoMode" onchange="ceoOnMode()"><option value="monthly">Monthly</option><option value="quarterly">Quarterly</option><option value="yearly">Full Year</option></select>
+        <select id="ceoMonth" onchange="ceoRender()"></select>
+        <select id="ceoQuarter" style="display:none" onchange="ceoRender()"><option>Q1 (Apr–Jun)</option><option>Q2 (Jul–Sep)</option><option>Q3 (Oct–Dec)</option><option>Q4 (Jan–Mar)</option></select>
+      </div>
+    </div>
+    <div class="ccontent" id="ceoContent"></div>
+  </div>
+</div>
+
+<!-- ================= AUDITOR ================= -->
+<div id="audit" class="hidden">
+  <div class="top">
+    <div class="tb"><div class="tlogo">C</div><div class="tname">Cassidy Cosmetic</div></div>
+    <div class="tr"><span class="deptbadge">🔎 INTERNAL AUDITOR</span><span class="uname" id="audUname">—</span><button class="bout" onclick="logout()">Sign Out</button></div>
+  </div>
+  <div class="wrap">
+    <div class="head"><h1>Monthly KPI Audit</h1><p>Pick a department and month, review the raw entries, mark each KPI Pass / Fail / Query, write notes back to the department, then lock the month as audited. You can also issue an OTP to let a department correct past data.</p></div>
+    <div class="mbar">
+      <label>🏢 Department:</label>
+      <select id="audDept" onchange="clearDirty();audLoad()"></select>
+      <label style="margin-left:8px">📅 Month:</label>
+      <select id="audMonth" onchange="clearDirty();audLoad()"></select>
+      <span class="submit-tag" id="audTag"></span>
+    </div>
+    <div id="audBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="mbox"><div class="mh"><div class="t" id="mTitle">Department</div><button class="mclose" onclick="closeModal()">×</button></div><div class="mb" id="mBody"></div></div>
+</div>
+
+<div class="wm hidden" id="wm">Confidential · Cassidy Cosmetic</div>
+
+<script>
+/* ===================================================================
+   CASSIDY COSMETIC — KPI PORTAL  (single-file build)
+   Data + scoring + auth + 3 views, all inline. No external libraries.
+   =================================================================== */
+
+/* ---------- CONFIG ---------- */
+const FISCAL_MONTHS=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
+const FISCAL_QUARTERS={'Q1 (Apr–Jun)':[0,1,2],'Q2 (Jul–Sep)':[3,4,5],'Q3 (Oct–Dec)':[6,7,8],'Q4 (Jan–Mar)':[9,10,11]};
+const CURRENT_FY='FY 2025-26';
+
+let DEPARTMENTS=[
+  {key:"Website",name:"D2C Website",icon:"🌐"},
+  {key:"Marketplace",name:"Marketplaces",icon:"🛒"},
+  {key:"Performance",name:"Performance Marketing",icon:"🎯"},
+  {key:"Brand",name:"Brand & Social",icon:"📣"},
+  {key:"Retention",name:"Retention & CRM",icon:"🔁"},
+  {key:"CX",name:"Customer Experience",icon:"💬"},
+  {key:"Fulfillment",name:"Supply Chain & Fulfillment",icon:"🚚"},
+  {key:"Inventory",name:"Inventory & Warehouse",icon:"📦"},
+  {key:"Production",name:"Production",icon:"⚗️"},
+  {key:"Quality",name:"Quality & Compliance",icon:"🔬"},
+  {key:"RnD",name:"R&D / Product Dev",icon:"🧪"},
+  {key:"Procurement",name:"Procurement",icon:"🧾"},
+  {key:"Design",name:"Design & Packaging",icon:"🎨"},
+  {key:"Finance",name:"Finance & Accounts",icon:"💰"},
+  {key:"HR",name:"HR & People",icon:"👥"},
+  {key:"Operations",name:"Operations / PMO",icon:"📋"}
+];
+
+let DEPT_KPIS={
+  Website:[
+    {id:"web1",label:"Sales Target Achievement %",weight:25,target:100,lowerIsBetter:false,unit:"%",method:"Net Sales ÷ Target × 100"},
+    {id:"web2",label:"Conversion Rate %",weight:20,target:2.5,lowerIsBetter:false,unit:"%",method:"Orders ÷ Sessions × 100"},
+    {id:"web3",label:"Average Order Value (₹)",weight:15,target:900,lowerIsBetter:false,unit:"₹",method:"Revenue ÷ Orders"},
+    {id:"web4",label:"RTO / Return Rate %",weight:15,target:8,lowerIsBetter:true,unit:"%",method:"Returns ÷ Total Orders × 100"},
+    {id:"web5",label:"Repeat Purchase Rate %",weight:15,target:30,lowerIsBetter:false,unit:"%",method:"Repeat ÷ Total Customers × 100"},
+    {id:"web6",label:"Website ROAS",weight:10,target:3,lowerIsBetter:false,unit:"x",method:"Ad Revenue ÷ Ad Spend"}],
+  Marketplace:[
+    {id:"mp1",label:"Marketplace Sales Target %",weight:30,target:100,lowerIsBetter:false,unit:"%",method:"Sales ÷ Target × 100"},
+    {id:"mp2",label:"Net Profit per Order (₹)",weight:20,target:80,lowerIsBetter:false,unit:"₹",method:"(Sales − Fees − Ads − COGS) ÷ Orders"},
+    {id:"mp3",label:"Return / RTO Rate %",weight:15,target:10,lowerIsBetter:true,unit:"%",method:"Returns ÷ Total × 100"},
+    {id:"mp4",label:"Listing / Buy-Box Health %",weight:15,target:95,lowerIsBetter:false,unit:"%",method:"Healthy ÷ Total × 100"},
+    {id:"mp5",label:"Ad ROI (ROAS)",weight:10,target:4,lowerIsBetter:false,unit:"x",method:"Ad Revenue ÷ Ad Spend"},
+    {id:"mp6",label:"Out-of-Stock Rate %",weight:10,target:5,lowerIsBetter:true,unit:"%",method:"OOS SKU-days ÷ Total × 100"}],
+  Performance:[
+    {id:"pm1",label:"Blended ROAS",weight:25,target:3,lowerIsBetter:false,unit:"x",method:"Revenue ÷ Spend"},
+    {id:"pm2",label:"Customer Acquisition Cost (₹)",weight:25,target:350,lowerIsBetter:true,unit:"₹",method:"Spend ÷ New Customers"},
+    {id:"pm3",label:"Click-Through Rate %",weight:15,target:1.5,lowerIsBetter:false,unit:"%",method:"Clicks ÷ Impressions × 100"},
+    {id:"pm4",label:"Conversion Rate %",weight:15,target:2.5,lowerIsBetter:false,unit:"%",method:"Orders ÷ Clicks × 100"},
+    {id:"pm5",label:"Budget Pacing Accuracy %",weight:10,target:95,lowerIsBetter:false,unit:"%",method:"100 − |Actual − Plan| ÷ Plan × 100"},
+    {id:"pm6",label:"New-Customer Revenue Share %",weight:10,target:60,lowerIsBetter:false,unit:"%",method:"New-cust Rev ÷ Total Rev × 100"}],
+  Brand:[
+    {id:"br1",label:"Follower Growth %",weight:20,target:8,lowerIsBetter:false,unit:"%",method:"(Current − Last) ÷ Last × 100"},
+    {id:"br2",label:"Engagement Rate %",weight:20,target:3,lowerIsBetter:false,unit:"%",method:"Engagements ÷ Reach × 100"},
+    {id:"br3",label:"Content Calendar Execution %",weight:15,target:95,lowerIsBetter:false,unit:"%",method:"Published ÷ Planned × 100"},
+    {id:"br4",label:"Influencer Campaign ROI",weight:20,target:3,lowerIsBetter:false,unit:"x",method:"Revenue ÷ Spend"},
+    {id:"br5",label:"UGC / Reviews Collected",weight:15,target:100,lowerIsBetter:false,unit:"no",method:"Count of UGC / reviews"},
+    {id:"br6",label:"Brand Search Growth %",weight:10,target:10,lowerIsBetter:false,unit:"%",method:"(Current − Last) ÷ Last × 100"}],
+  Retention:[
+    {id:"rt1",label:"Repeat Purchase Rate %",weight:25,target:30,lowerIsBetter:false,unit:"%",method:"Repeat ÷ Total × 100"},
+    {id:"rt2",label:"CRM Revenue Contribution %",weight:20,target:20,lowerIsBetter:false,unit:"%",method:"CRM Rev ÷ Total Rev × 100"},
+    {id:"rt3",label:"Campaign Open Rate %",weight:15,target:25,lowerIsBetter:false,unit:"%",method:"Opens ÷ Delivered × 100"},
+    {id:"rt4",label:"Customer Churn Rate %",weight:20,target:40,lowerIsBetter:true,unit:"%",method:"Churned ÷ Active × 100"},
+    {id:"rt5",label:"Loyalty Program Adoption %",weight:10,target:35,lowerIsBetter:false,unit:"%",method:"Members ÷ Customers × 100"},
+    {id:"rt6",label:"90-Day Retention %",weight:10,target:25,lowerIsBetter:false,unit:"%",method:"Retained ÷ Cohort × 100"}],
+  CX:[
+    {id:"cx1",label:"First Response Time (hrs)",weight:20,target:4,lowerIsBetter:true,unit:"hrs",method:"Average first response time"},
+    {id:"cx2",label:"Ticket Resolution Rate %",weight:20,target:95,lowerIsBetter:false,unit:"%",method:"Resolved ÷ Total × 100"},
+    {id:"cx3",label:"CSAT Score %",weight:20,target:90,lowerIsBetter:false,unit:"%",method:"Average CSAT %"},
+    {id:"cx4",label:"Complaint Rate %",weight:15,target:3,lowerIsBetter:true,unit:"%",method:"Complaints ÷ Orders × 100"},
+    {id:"cx5",label:"Net Promoter Score (NPS)",weight:15,target:50,lowerIsBetter:false,unit:"no",method:"Promoters % − Detractors %"},
+    {id:"cx6",label:"Refund / Replacement TAT (days)",weight:10,target:3,lowerIsBetter:true,unit:"days",method:"Average resolution days"}],
+  Fulfillment:[
+    {id:"ff1",label:"On-Time Dispatch %",weight:25,target:98,lowerIsBetter:false,unit:"%",method:"On-time ÷ Total × 100"},
+    {id:"ff2",label:"Order Accuracy %",weight:20,target:99,lowerIsBetter:false,unit:"%",method:"Correct ÷ Total × 100"},
+    {id:"ff3",label:"Dispatch TAT (hrs)",weight:15,target:24,lowerIsBetter:true,unit:"hrs",method:"Average dispatch TAT"},
+    {id:"ff4",label:"Shipping Cost per Order (₹)",weight:15,target:70,lowerIsBetter:true,unit:"₹",method:"Shipping Cost ÷ Orders"},
+    {id:"ff5",label:"RTO Rate %",weight:15,target:8,lowerIsBetter:true,unit:"%",method:"RTO ÷ Shipped × 100"},
+    {id:"ff6",label:"NDR Resolution %",weight:10,target:85,lowerIsBetter:false,unit:"%",method:"Resolved ÷ Total NDR × 100"}],
+  Inventory:[
+    {id:"inv1",label:"Inventory Accuracy %",weight:25,target:99,lowerIsBetter:false,unit:"%",method:"Matched ÷ Audited × 100"},
+    {id:"inv2",label:"Stock-Out Rate %",weight:20,target:5,lowerIsBetter:true,unit:"%",method:"OOS SKUs ÷ Total × 100"},
+    {id:"inv3",label:"Inventory Turnover (x)",weight:15,target:4,lowerIsBetter:false,unit:"x",method:"Units Sold ÷ Avg Stock"},
+    {id:"inv4",label:"Days of Inventory (days)",weight:15,target:60,lowerIsBetter:true,unit:"days",method:"Average days of cover"},
+    {id:"inv5",label:"Shrinkage / Damage %",weight:15,target:2,lowerIsBetter:true,unit:"%",method:"Damaged ÷ Handled × 100"},
+    {id:"inv6",label:"Near-Expiry Stock %",weight:10,target:5,lowerIsBetter:true,unit:"%",method:"Near-expiry ÷ Total × 100"}],
+  Production:[
+    {id:"pr1",label:"Production vs Plan %",weight:25,target:100,lowerIsBetter:false,unit:"%",method:"Actual ÷ Planned × 100"},
+    {id:"pr2",label:"Batch Rejection %",weight:20,target:2,lowerIsBetter:true,unit:"%",method:"Rejected ÷ Produced × 100"},
+    {id:"pr3",label:"Cost per Unit (₹)",weight:20,target:45,lowerIsBetter:true,unit:"₹",method:"Total Cost ÷ Units"},
+    {id:"pr4",label:"On-Time Batch Completion %",weight:15,target:95,lowerIsBetter:false,unit:"%",method:"On-time ÷ Total × 100"},
+    {id:"pr5",label:"Yield %",weight:10,target:97,lowerIsBetter:false,unit:"%",method:"Output ÷ Input × 100"},
+    {id:"pr6",label:"BMR / BPR Documentation %",weight:10,target:100,lowerIsBetter:false,unit:"%",method:"Completed ÷ Required × 100"}],
+  Quality:[
+    {id:"qa1",label:"Batch Pass Rate %",weight:20,target:98,lowerIsBetter:false,unit:"%",method:"Passed ÷ Inspected × 100"},
+    {id:"qa2",label:"Quality Complaints / Month",weight:15,target:5,lowerIsBetter:true,unit:"no",method:"Count of quality complaints"},
+    {id:"qa3",label:"CAPA Closure %",weight:15,target:90,lowerIsBetter:false,unit:"%",method:"Closed ÷ Raised × 100"},
+    {id:"qa4",label:"Regulatory Compliance % (CDSCO/BIS)",weight:20,target:100,lowerIsBetter:false,unit:"%",method:"Compliant ÷ Total × 100"},
+    {id:"qa5",label:"Audit Observations",weight:10,target:3,lowerIsBetter:true,unit:"no",method:"Count of observations"},
+    {id:"qa6",label:"In-Process QC Compliance %",weight:10,target:95,lowerIsBetter:false,unit:"%",method:"Passed ÷ Total × 100"},
+    {id:"qa7",label:"Documentation Compliance %",weight:10,target:100,lowerIsBetter:false,unit:"%",method:"Compliant ÷ Required × 100"}],
+  RnD:[
+    {id:"rd1",label:"New Products Launched vs Plan %",weight:25,target:100,lowerIsBetter:false,unit:"%",method:"Launched ÷ Planned × 100"},
+    {id:"rd2",label:"Pipeline Velocity %",weight:15,target:50,lowerIsBetter:false,unit:"%",method:"Advanced ÷ Pipeline × 100"},
+    {id:"rd3",label:"Formulation Stability Pass %",weight:15,target:95,lowerIsBetter:false,unit:"%",method:"Passed ÷ Tested × 100"},
+    {id:"rd4",label:"Time-to-Market (days)",weight:15,target:120,lowerIsBetter:true,unit:"days",method:"Average days to market"},
+    {id:"rd5",label:"Formula Cost Optimisation %",weight:10,target:5,lowerIsBetter:false,unit:"%",method:"% cost reduced on formula"},
+    {id:"rd6",label:"Regulatory Approvals Obtained",weight:10,target:2,lowerIsBetter:false,unit:"no",method:"Count of approvals"},
+    {id:"rd7",label:"New Claims / Certifications",weight:10,target:1,lowerIsBetter:false,unit:"no",method:"Count of new claims/certs"}],
+  Procurement:[
+    {id:"pc1",label:"Cost Saving %",weight:25,target:5,lowerIsBetter:false,unit:"%",method:"(Old − New) ÷ Old × 100"},
+    {id:"pc2",label:"On-Time Procurement %",weight:25,target:95,lowerIsBetter:false,unit:"%",method:"On-time ÷ Total × 100"},
+    {id:"pc3",label:"Vendor Rejection %",weight:15,target:3,lowerIsBetter:true,unit:"%",method:"Rejected ÷ Received × 100"},
+    {id:"pc4",label:"Emergency Purchase %",weight:15,target:5,lowerIsBetter:true,unit:"%",method:"Emergency ÷ Total × 100"},
+    {id:"pc5",label:"Vendor Fill Rate %",weight:10,target:95,lowerIsBetter:false,unit:"%",method:"Received ÷ Ordered × 100"},
+    {id:"pc6",label:"Payment Terms Compliance %",weight:10,target:90,lowerIsBetter:false,unit:"%",method:"Within-terms ÷ Total × 100"}],
+  Design:[
+    {id:"ds1",label:"Packaging Projects On-Time %",weight:30,target:95,lowerIsBetter:false,unit:"%",method:"On-time ÷ Total × 100"},
+    {id:"ds2",label:"New SKU Artwork Completed %",weight:25,target:100,lowerIsBetter:false,unit:"%",method:"Completed ÷ Planned × 100"},
+    {id:"ds3",label:"Creative Assets Delivered",weight:20,target:40,lowerIsBetter:false,unit:"no",method:"Count of assets delivered"},
+    {id:"ds4",label:"Artwork Error / Rework Rate %",weight:15,target:5,lowerIsBetter:true,unit:"%",method:"Reworked ÷ Total × 100"},
+    {id:"ds5",label:"Packaging Cost Optimisation %",weight:10,target:3,lowerIsBetter:false,unit:"%",method:"% saving on packaging"}],
+  Finance:[
+    {id:"fn1",label:"Contribution Margin %",weight:25,target:55,lowerIsBetter:false,unit:"%",method:"Contribution ÷ Revenue × 100"},
+    {id:"fn2",label:"Monthly Closing (days)",weight:15,target:5,lowerIsBetter:true,unit:"days",method:"Number of days to close"},
+    {id:"fn3",label:"Cash Flow Accuracy %",weight:15,target:95,lowerIsBetter:false,unit:"%",method:"100 − |Actual − Forecast| ÷ Forecast × 100"},
+    {id:"fn4",label:"Receivable Days",weight:15,target:30,lowerIsBetter:true,unit:"days",method:"Average collection period"},
+    {id:"fn5",label:"Statutory Compliance %",weight:15,target:100,lowerIsBetter:false,unit:"%",method:"On-time ÷ Due × 100"},
+    {id:"fn6",label:"Marketing Efficiency Ratio (MER)",weight:15,target:3,lowerIsBetter:false,unit:"x",method:"Revenue ÷ Marketing Spend"}],
+  HR:[
+    {id:"hr1",label:"Attrition %",weight:25,target:8,lowerIsBetter:true,unit:"%",method:"Left ÷ Avg HC × 100"},
+    {id:"hr2",label:"Attendance %",weight:15,target:96,lowerIsBetter:false,unit:"%",method:"Present ÷ Possible × 100"},
+    {id:"hr3",label:"Time-to-Hire (days)",weight:15,target:30,lowerIsBetter:true,unit:"days",method:"Average days to fill role"},
+    {id:"hr4",label:"Training Completion %",weight:15,target:100,lowerIsBetter:false,unit:"%",method:"Completed ÷ Planned × 100"},
+    {id:"hr5",label:"Payroll Accuracy %",weight:15,target:100,lowerIsBetter:false,unit:"%",method:"Correct ÷ Total × 100"},
+    {id:"hr6",label:"Engagement / eNPS Score",weight:15,target:40,lowerIsBetter:false,unit:"no",method:"Promoters % − Detractors %"}],
+  Operations:[
+    {id:"op1",label:"SOP Compliance %",weight:25,target:95,lowerIsBetter:false,unit:"%",method:"Followed ÷ Applicable × 100"},
+    {id:"op2",label:"Project Milestones On-Time %",weight:20,target:90,lowerIsBetter:false,unit:"%",method:"On-time ÷ Total × 100"},
+    {id:"op3",label:"System / ERP Data Accuracy %",weight:15,target:98,lowerIsBetter:false,unit:"%",method:"Correct ÷ Expected × 100"},
+    {id:"op4",label:"Process Deviations",weight:10,target:3,lowerIsBetter:true,unit:"no",method:"Count of deviations"},
+    {id:"op5",label:"Issue Closure %",weight:15,target:90,lowerIsBetter:false,unit:"%",method:"Closed ÷ Raised × 100"},
+    {id:"op6",label:"Cross-Dept Reporting On-Time %",weight:15,target:100,lowerIsBetter:false,unit:"%",method:"On-time ÷ Due × 100"}]
+};
+
+/* ---------- RAW INPUT MODEL (matches your Excel Data Entry sheets) ---------- */
+let KPI_INPUTS={
+  Website:{web1:{f:[["Net Sales Achieved (₹)","₹"],["Monthly Sales Target (₹)","₹"]],fx:"ratio"},web2:{f:[["Total Orders","no"],["Total Sessions","no"]],fx:"ratio"},web3:{f:[["Total Revenue (₹)","₹"],["Total Orders","no"]],fx:"divide"},web4:{f:[["Returned / RTO Orders","no"],["Total Orders","no"]],fx:"ratio"},web5:{f:[["Repeat Customers","no"],["Total Customers","no"]],fx:"ratio"},web6:{f:[["D2C Revenue from Ads (₹)","₹"],["D2C Ad Spend (₹)","₹"]],fx:"divide"}},
+  Marketplace:{mp1:{f:[["Net Marketplace Sales (₹)","₹"],["Monthly Sales Target (₹)","₹"]],fx:"ratio"},mp2:{f:[["Total Sales Revenue (₹)","₹"],["Platform Fees (₹)","₹"],["Ad Spend (₹)","₹"],["COGS (₹)","₹"],["Orders Dispatched","no"]],fx:"npo"},mp3:{f:[["Returned / RTO Orders","no"],["Total Orders","no"]],fx:"ratio"},mp4:{f:[["Healthy / Active Listings","no"],["Total SKU Listings","no"]],fx:"ratio"},mp5:{f:[["Ad-Attributed Revenue (₹)","₹"],["Ad Spend (₹)","₹"]],fx:"divide"},mp6:{f:[["SKU-Days Out of Stock","no"],["Total SKU-Days","no"]],fx:"ratio"}},
+  Performance:{pm1:{f:[["Total Attributed Revenue (₹)","₹"],["Total Ad Spend (₹)","₹"]],fx:"divide"},pm2:{f:[["Total Acquisition Spend (₹)","₹"],["New Customers Acquired","no"]],fx:"divide"},pm3:{f:[["Total Clicks","no"],["Total Impressions","no"]],fx:"ratio"},pm4:{f:[["Orders from Ads","no"],["Ad Clicks","no"]],fx:"ratio"},pm5:{f:[["Actual Spend (₹)","₹"],["Planned Spend (₹)","₹"]],fx:"cashacc"},pm6:{f:[["New-Customer Revenue (₹)","₹"],["Total Revenue (₹)","₹"]],fx:"ratio"}},
+  Brand:{br1:{f:[["Current Total Followers","no"],["Last Month Followers","no"]],fx:"growth"},br2:{f:[["Total Engagements","no"],["Total Reach","no"]],fx:"ratio"},br3:{f:[["Posts Published","no"],["Posts Planned","no"]],fx:"ratio"},br4:{f:[["Revenue from Influencers (₹)","₹"],["Influencer Spend (₹)","₹"]],fx:"divide"},br5:{f:[["UGC / Reviews Collected","count"]],fx:"direct"},br6:{f:[["Current Brand Searches","no"],["Last Month Brand Searches","no"]],fx:"growth"}},
+  Retention:{rt1:{f:[["Repeat Customers","no"],["Total Customers","no"]],fx:"ratio"},rt2:{f:[["Revenue from Email/WhatsApp (₹)","₹"],["Total Revenue (₹)","₹"]],fx:"ratio"},rt3:{f:[["Emails / Messages Opened","no"],["Messages Delivered","no"]],fx:"ratio"},rt4:{f:[["Customers Churned","no"],["Active Customers at Start","no"]],fx:"ratio"},rt5:{f:[["Loyalty Members","no"],["Total Customers","no"]],fx:"ratio"},rt6:{f:[["Customers Retained (90d)","no"],["Cohort Size","no"]],fx:"ratio"}},
+  CX:{cx1:{f:[["Avg First Response Time (hrs)","hrs"]],fx:"direct"},cx2:{f:[["Tickets Resolved","no"],["Total Tickets","no"]],fx:"ratio"},cx3:{f:[["CSAT Score (%)","%"]],fx:"direct"},cx4:{f:[["Complaints Received","no"],["Total Orders","no"]],fx:"ratio"},cx5:{f:[["NPS Score","score"]],fx:"direct"},cx6:{f:[["Avg Refund / Replacement TAT (days)","days"]],fx:"direct"}},
+  Fulfillment:{ff1:{f:[["Orders Dispatched On-Time","no"],["Total Orders","no"]],fx:"ratio"},ff2:{f:[["Correctly Picked Orders","no"],["Total Orders","no"]],fx:"ratio"},ff3:{f:[["Avg Order-to-Dispatch Time (hrs)","hrs"]],fx:"direct"},ff4:{f:[["Total Shipping Cost (₹)","₹"],["Total Orders","no"]],fx:"divide"},ff5:{f:[["RTO Orders","no"],["Orders Shipped","no"]],fx:"ratio"},ff6:{f:[["NDR Cases Resolved","no"],["Total NDR Cases","no"]],fx:"ratio"}},
+  Inventory:{inv1:{f:[["SKUs Matched (Physical=System)","no"],["Total SKUs Audited","no"]],fx:"ratio"},inv2:{f:[["SKUs Out of Stock","no"],["Total Active SKUs","no"]],fx:"ratio"},inv3:{f:[["Units Sold (annualised)","no"],["Average Stock Units","no"]],fx:"divide"},inv4:{f:[["Avg Days of Inventory","days"]],fx:"direct"},inv5:{f:[["Damaged / Lost Units","no"],["Total Units Handled","no"]],fx:"ratio"},inv6:{f:[["Near-Expiry Stock Value (₹)","₹"],["Total Stock Value (₹)","₹"]],fx:"ratio"}},
+  Production:{pr1:{f:[["Actual Units Produced","no"],["Planned Units","no"]],fx:"ratio"},pr2:{f:[["Rejected Units","no"],["Total Produced Units","no"]],fx:"ratio"},pr3:{f:[["Total Production Cost (₹)","₹"],["Total Units Produced","no"]],fx:"divide"},pr4:{f:[["Batches Completed On-Time","no"],["Total Batches","no"]],fx:"ratio"},pr5:{f:[["Good Output Units","no"],["Input Units","no"]],fx:"ratio"},pr6:{f:[["Completed BMR/BPR Docs","no"],["Required Docs","no"]],fx:"ratio"}},
+  Quality:{qa1:{f:[["Batches Passed","no"],["Batches Inspected","no"]],fx:"ratio"},qa2:{f:[["Quality Complaints Received","count"]],fx:"direct"},qa3:{f:[["CAPAs Closed","no"],["CAPAs Raised","no"]],fx:"ratio"},qa4:{f:[["Compliant SKUs","no"],["Total SKUs","no"]],fx:"ratio"},qa5:{f:[["Audit Observations Raised","count"]],fx:"direct"},qa6:{f:[["QC Checks Passed","no"],["Total QC Checks","no"]],fx:"ratio"},qa7:{f:[["Compliant Documents","no"],["Required Documents","no"]],fx:"ratio"}},
+  RnD:{rd1:{f:[["Products Launched","no"],["Products Planned","no"]],fx:"ratio"},rd2:{f:[["Products Advanced a Stage","no"],["Total Pipeline Products","no"]],fx:"ratio"},rd3:{f:[["Formulations Passing Stability","no"],["Formulations Tested","no"]],fx:"ratio"},rd4:{f:[["Avg Concept-to-Launch (days)","days"]],fx:"direct"},rd5:{f:[["Cost Saving Achieved (%)","%"]],fx:"direct"},rd6:{f:[["Approvals Obtained","count"]],fx:"direct"},rd7:{f:[["New Claims / Certifications","count"]],fx:"direct"}},
+  Procurement:{pc1:{f:[["Old / Benchmark Rate (₹)","₹"],["Negotiated Rate (₹)","₹"]],fx:"costsave"},pc2:{f:[["POs Received On-Time","no"],["Total POs Raised","no"]],fx:"ratio"},pc3:{f:[["Qty Rejected at QC","no"],["Qty Received","no"]],fx:"ratio"},pc4:{f:[["Emergency POs","no"],["Total POs","no"]],fx:"ratio"},pc5:{f:[["Qty Received","no"],["Qty Ordered","no"]],fx:"ratio"},pc6:{f:[["Payments Within Terms","no"],["Total Payments","no"]],fx:"ratio"}},
+  Design:{ds1:{f:[["Projects Delivered On-Time","no"],["Total Projects","no"]],fx:"ratio"},ds2:{f:[["Artworks Completed","no"],["Artworks Planned","no"]],fx:"ratio"},ds3:{f:[["Creative / Content Assets Delivered","count"]],fx:"direct"},ds4:{f:[["Artworks Reworked","no"],["Total Artworks","no"]],fx:"ratio"},ds5:{f:[["Packaging Cost Saving (%)","%"]],fx:"direct"}},
+  Finance:{fn1:{f:[["Contribution (₹)","₹"],["Net Revenue (₹)","₹"]],fx:"ratio"},fn2:{f:[["Days to Close Books","days"]],fx:"direct"},fn3:{f:[["Actual Cash Flow (₹)","₹"],["Forecast Cash Flow (₹)","₹"]],fx:"cashacc"},fn4:{f:[["Avg Receivable Days","days"]],fx:"direct"},fn5:{f:[["On-Time Filings","no"],["Total Filings Due","no"]],fx:"ratio"},fn6:{f:[["Net Revenue (₹)","₹"],["Total Marketing Spend (₹)","₹"]],fx:"divide"}},
+  HR:{hr1:{f:[["Employees Who Left","no"],["Average Headcount","no"]],fx:"ratio"},hr2:{f:[["Total Present Days","no"],["Total Possible Days","no"]],fx:"ratio"},hr3:{f:[["Avg Time-to-Hire (days)","days"]],fx:"direct"},hr4:{f:[["Trainings Completed","no"],["Trainings Planned","no"]],fx:"ratio"},hr5:{f:[["Error-Free Payroll Records","no"],["Total Payroll Records","no"]],fx:"ratio"},hr6:{f:[["eNPS / Engagement Score","score"]],fx:"direct"}},
+  Operations:{op1:{f:[["SOPs Followed","no"],["Applicable SOPs","no"]],fx:"ratio"},op2:{f:[["Milestones On-Time","no"],["Total Milestones","no"]],fx:"ratio"},op3:{f:[["Correct System Entries","no"],["Total Entries Expected","no"]],fx:"ratio"},op4:{f:[["Process Deviations Recorded","count"]],fx:"direct"},op5:{f:[["Issues Closed","no"],["Issues Raised","no"]],fx:"ratio"},op6:{f:[["Reports Submitted On-Time","no"],["Total Reports Due","no"]],fx:"ratio"}}
+};
+
+let KPI_GUIDE={
+  Website:{web1:{src:"Shopify / GA4 sales report",calc:"Net Sales ÷ Target × 100",rem:"↑ Higher = Better"},web2:{src:"GA4 / Shopify analytics",calc:"Orders ÷ Sessions × 100",rem:"↑ Higher = Better"},web3:{src:"Shopify order report",calc:"Revenue ÷ Orders",rem:"↑ Higher = Better"},web4:{src:"Courier + returns report",calc:"Returns ÷ Total Orders × 100",rem:"↓ Lower = Better"},web5:{src:"Customer DB / CRM",calc:"Repeat ÷ Total Customers × 100",rem:"↑ Higher = Better"},web6:{src:"Meta / Google Ads",calc:"Ad Revenue ÷ Ad Spend",rem:"↑ Higher = Better"}},
+  Marketplace:{mp1:{src:"Seller panels (Amazon/Nykaa/Flipkart)",calc:"Sales ÷ Target × 100",rem:"↑ Higher = Better"},mp2:{src:"Settlement + ads + cost sheet",calc:"(Sales − Fees − Ads − COGS) ÷ Orders",rem:"↑ Higher = Better"},mp3:{src:"Platform return report",calc:"Returns ÷ Total × 100",rem:"↓ Lower = Better"},mp4:{src:"Seller listing dashboard",calc:"Healthy ÷ Total × 100",rem:"↑ Higher = Better"},mp5:{src:"Amazon/Marketplace ads panel",calc:"Ad Revenue ÷ Ad Spend",rem:"↑ Higher = Better"},mp6:{src:"Inventory feed vs catalogue",calc:"OOS SKU-days ÷ Total × 100",rem:"↓ Lower = Better"}},
+  Performance:{pm1:{src:"Meta + Google + Marketplace ads",calc:"Revenue ÷ Spend",rem:"↑ Higher = Better"},pm2:{src:"Ads spend vs new-customer report",calc:"Spend ÷ New Customers",rem:"↓ Lower = Better"},pm3:{src:"Ads platform reports",calc:"Clicks ÷ Impressions × 100",rem:"↑ Higher = Better"},pm4:{src:"Ads + Shopify attribution",calc:"Orders ÷ Clicks × 100",rem:"↑ Higher = Better"},pm5:{src:"Media plan vs actual",calc:"100 − |Actual − Plan| ÷ Plan × 100",rem:"↑ Higher = Better"},pm6:{src:"Customer cohort report",calc:"New-cust Rev ÷ Total Rev × 100",rem:"↑ Higher = Better"}},
+  Brand:{br1:{src:"Instagram / YouTube insights",calc:"(Current − Last) ÷ Last × 100",rem:"↑ Higher = Better"},br2:{src:"Social insights",calc:"Engagements ÷ Reach × 100",rem:"↑ Higher = Better"},br3:{src:"Content calendar",calc:"Published ÷ Planned × 100",rem:"↑ Higher = Better"},br4:{src:"Affiliate / coupon attribution",calc:"Revenue ÷ Spend",rem:"↑ Higher = Better"},br5:{src:"Reviews + UGC tracker",calc:"Count of UGC / reviews",rem:"↑ Higher = Better"},br6:{src:"Google Trends / Search Console",calc:"(Current − Last) ÷ Last × 100",rem:"↑ Higher = Better"}},
+  Retention:{rt1:{src:"CRM / customer DB",calc:"Repeat ÷ Total × 100",rem:"↑ Higher = Better"},rt2:{src:"Klaviyo / WhatsApp + Shopify",calc:"CRM Rev ÷ Total Rev × 100",rem:"↑ Higher = Better"},rt3:{src:"Email / WhatsApp platform",calc:"Opens ÷ Delivered × 100",rem:"↑ Higher = Better"},rt4:{src:"Cohort retention report",calc:"Churned ÷ Active × 100",rem:"↓ Lower = Better"},rt5:{src:"Loyalty platform",calc:"Members ÷ Customers × 100",rem:"↑ Higher = Better"},rt6:{src:"Cohort analysis",calc:"Retained ÷ Cohort × 100",rem:"↑ Higher = Better"}},
+  CX:{cx1:{src:"Helpdesk (Freshdesk/Gorgias)",calc:"Average first response time",rem:"↓ Lower = Better"},cx2:{src:"Helpdesk report",calc:"Resolved ÷ Total × 100",rem:"↑ Higher = Better"},cx3:{src:"Post-resolution survey",calc:"Average CSAT %",rem:"↑ Higher = Better"},cx4:{src:"Complaint register",calc:"Complaints ÷ Orders × 100",rem:"↓ Lower = Better"},cx5:{src:"NPS survey",calc:"Promoters % − Detractors %",rem:"↑ Higher = Better"},cx6:{src:"Returns + finance log",calc:"Average resolution days",rem:"↓ Lower = Better"}},
+  Fulfillment:{ff1:{src:"WMS / dispatch register",calc:"On-time ÷ Total × 100",rem:"↑ Higher = Better"},ff2:{src:"Pick-pack audit",calc:"Correct ÷ Total × 100",rem:"↑ Higher = Better"},ff3:{src:"Order vs dispatch timestamps",calc:"Average dispatch TAT",rem:"↓ Lower = Better"},ff4:{src:"Courier invoices",calc:"Shipping Cost ÷ Orders",rem:"↓ Lower = Better"},ff5:{src:"Courier RTO report",calc:"RTO ÷ Shipped × 100",rem:"↓ Lower = Better"},ff6:{src:"Courier NDR dashboard",calc:"Resolved ÷ Total NDR × 100",rem:"↑ Higher = Better"}},
+  Inventory:{inv1:{src:"Cycle-count vs system",calc:"Matched ÷ Audited × 100",rem:"↑ Higher = Better"},inv2:{src:"Stock report",calc:"OOS SKUs ÷ Total × 100",rem:"↓ Lower = Better"},inv3:{src:"Sales vs avg stock",calc:"Units Sold ÷ Avg Stock",rem:"↑ Higher = Better"},inv4:{src:"Inventory ageing",calc:"Average days of cover",rem:"↓ Lower = Better"},inv5:{src:"Damage register",calc:"Damaged ÷ Handled × 100",rem:"↓ Lower = Better"},inv6:{src:"Batch-expiry report",calc:"Near-expiry ÷ Total × 100",rem:"↓ Lower = Better"}},
+  Production:{pr1:{src:"Production plan + batch report",calc:"Actual ÷ Planned × 100",rem:"↑ Higher = Better"},pr2:{src:"QC rejection sheet",calc:"Rejected ÷ Produced × 100",rem:"↓ Lower = Better"},pr3:{src:"Material + labour + utility",calc:"Total Cost ÷ Units",rem:"↓ Lower = Better"},pr4:{src:"Batch start/end dates",calc:"On-time ÷ Total × 100",rem:"↑ Higher = Better"},pr5:{src:"Material reconciliation",calc:"Output ÷ Input × 100",rem:"↑ Higher = Better"},pr6:{src:"Batch record register",calc:"Completed ÷ Required × 100",rem:"↑ Higher = Better"}},
+  Quality:{qa1:{src:"QC inspection log",calc:"Passed ÷ Inspected × 100",rem:"↑ Higher = Better"},qa2:{src:"Complaint register / CRM",calc:"Count of quality complaints",rem:"↓ Lower = Better"},qa3:{src:"CAPA register",calc:"Closed ÷ Raised × 100",rem:"↑ Higher = Better"},qa4:{src:"Regulatory affairs register",calc:"Compliant ÷ Total × 100",rem:"↑ Higher = Better"},qa5:{src:"Internal / external audit",calc:"Count of observations",rem:"↓ Lower = Better"},qa6:{src:"In-process QC checklist",calc:"Passed ÷ Total × 100",rem:"↑ Higher = Better"},qa7:{src:"Document control register",calc:"Compliant ÷ Required × 100",rem:"↑ Higher = Better"}},
+  RnD:{rd1:{src:"NPD tracker",calc:"Launched ÷ Planned × 100",rem:"↑ Higher = Better"},rd2:{src:"Stage-gate tracker",calc:"Advanced ÷ Pipeline × 100",rem:"↑ Higher = Better"},rd3:{src:"Stability study reports",calc:"Passed ÷ Tested × 100",rem:"↑ Higher = Better"},rd4:{src:"Project milestone log",calc:"Average days to market",rem:"↓ Lower = Better"},rd5:{src:"Costing comparison",calc:"% cost reduced on formula",rem:"↑ Higher = Better"},rd6:{src:"Regulatory affairs sheet",calc:"Count of approvals",rem:"↑ Higher = Better"},rd7:{src:"Certification register",calc:"Count of new claims/certs",rem:"↑ Higher = Better"}},
+  Procurement:{pc1:{src:"Rate negotiation log",calc:"(Old − New) ÷ Old × 100",rem:"↑ Higher = Better"},pc2:{src:"PO vs GRN date",calc:"On-time ÷ Total × 100",rem:"↑ Higher = Better"},pc3:{src:"QC rejection report",calc:"Rejected ÷ Received × 100",rem:"↓ Lower = Better"},pc4:{src:"Emergency PO list",calc:"Emergency ÷ Total × 100",rem:"↓ Lower = Better"},pc5:{src:"PO vs GRN qty",calc:"Received ÷ Ordered × 100",rem:"↑ Higher = Better"},pc6:{src:"Vendor payment log",calc:"Within-terms ÷ Total × 100",rem:"↑ Higher = Better"}},
+  Design:{ds1:{src:"Design project tracker",calc:"On-time ÷ Total × 100",rem:"↑ Higher = Better"},ds2:{src:"Artwork tracker",calc:"Completed ÷ Planned × 100",rem:"↑ Higher = Better"},ds3:{src:"Creative log",calc:"Count of assets delivered",rem:"↑ Higher = Better"},ds4:{src:"Rework / error log",calc:"Reworked ÷ Total × 100",rem:"↓ Lower = Better"},ds5:{src:"Packaging costing",calc:"% saving on packaging",rem:"↑ Higher = Better"}},
+  Finance:{fn1:{src:"P&L / MIS",calc:"Contribution ÷ Revenue × 100",rem:"↑ Higher = Better"},fn2:{src:"Closing calendar",calc:"Number of days to close",rem:"↓ Lower = Better"},fn3:{src:"Forecast vs actual",calc:"100 − |Actual − Forecast| ÷ Forecast × 100",rem:"↑ Higher = Better"},fn4:{src:"Debtors ageing",calc:"Average collection period",rem:"↓ Lower = Better"},fn5:{src:"GST / TDS tracker",calc:"On-time ÷ Due × 100",rem:"↑ Higher = Better"},fn6:{src:"Revenue vs total ad spend",calc:"Revenue ÷ Marketing Spend",rem:"↑ Higher = Better"}},
+  HR:{hr1:{src:"Exit register + headcount",calc:"Left ÷ Avg HC × 100",rem:"↓ Lower = Better"},hr2:{src:"Biometric / attendance",calc:"Present ÷ Possible × 100",rem:"↑ Higher = Better"},hr3:{src:"Recruitment tracker",calc:"Average days to fill role",rem:"↓ Lower = Better"},hr4:{src:"Training plan vs done",calc:"Completed ÷ Planned × 100",rem:"↑ Higher = Better"},hr5:{src:"Payroll error log",calc:"Correct ÷ Total × 100",rem:"↑ Higher = Better"},hr6:{src:"Engagement survey",calc:"Promoters % − Detractors %",rem:"↑ Higher = Better"}},
+  Operations:{op1:{src:"SOP master + audit",calc:"Followed ÷ Applicable × 100",rem:"↑ Higher = Better"},op2:{src:"PMO project tracker",calc:"On-time ÷ Total × 100",rem:"↑ Higher = Better"},op3:{src:"ERP audit logs",calc:"Correct ÷ Expected × 100",rem:"↑ Higher = Better"},op4:{src:"Deviation register",calc:"Count of deviations",rem:"↓ Lower = Better"},op5:{src:"Issue tracker",calc:"Closed ÷ Raised × 100",rem:"↑ Higher = Better"},op6:{src:"Reporting tracker",calc:"On-time ÷ Due × 100",rem:"↑ Higher = Better"}}
+};
+
+/* Compute a KPI's value from its raw input fields (mirrors Excel DE formulas) */
+function computeKpiValue(deptKey,kid,vals,mi){
+  const src=(mi!==undefined)?inputsFor(deptKey,mi):(KPI_INPUTS[deptKey]||{});
+  const spec=src[kid];
+  if(!spec) return 0;
+  const a=parseFloat(vals[0])||0,b=parseFloat(vals[1])||0,c=parseFloat(vals[2])||0,d=parseFloat(vals[3])||0,e=parseFloat(vals[4])||0;
+  switch(spec.fx){
+    case 'ratio':   return b===0?0:round2((a/b)*100);
+    case 'divide':  return b===0?0:round2(a/b);
+    case 'divide1': return b===0?0:round1(a/b);
+    case 'direct':  return round2(a);
+    case 'growth':  return b===0?0:round2(((a-b)/b)*100);
+    case 'costsave':return a===0?0:round2(((a-b)/a)*100);
+    case 'cashacc': return b===0?0:round2(Math.min(100,(1-Math.abs(a-b)/b)*100));
+    case 'npo':     return e===0?0:round2((a-b-c-d)/e);
+    default:        return round2(a);
+  }
+}
+function round2(x){return Math.round(x*100)/100;}
+function round1(x){return Math.round(x*10)/10;}
+
+/* ---------- USERS (change passwords before live) ---------- */
+const USERS=[
+  {id:"ceo",pass:"Cassidy@CEO2026",name:"Founder / CEO",role:"ceo",dept:"ALL"},
+  {id:"director",pass:"Cassidy@Director2026",name:"Director",role:"director",dept:"ALL"},
+  {id:"auditor",pass:"Cassidy@Audit2026",name:"Internal Auditor",role:"auditor",dept:"ALL"},
+  {id:"website",pass:"Cassidy@Website2026",name:"D2C Website Lead",role:"hod",dept:"Website"},
+  {id:"marketplace",pass:"Cassidy@Market2026",name:"Marketplaces Lead",role:"hod",dept:"Marketplace"},
+  {id:"performance",pass:"Cassidy@Perform2026",name:"Performance Marketing Lead",role:"hod",dept:"Performance"},
+  {id:"brand",pass:"Cassidy@Brand2026",name:"Brand & Social Lead",role:"hod",dept:"Brand"},
+  {id:"retention",pass:"Cassidy@Retain2026",name:"Retention & CRM Lead",role:"hod",dept:"Retention"},
+  {id:"cx",pass:"Cassidy@CX2026",name:"Customer Experience Lead",role:"hod",dept:"CX"},
+  {id:"fulfillment",pass:"Cassidy@Fulfil2026",name:"Supply Chain & Fulfillment Lead",role:"hod",dept:"Fulfillment"},
+  {id:"inventory",pass:"Cassidy@Inventory2026",name:"Inventory & Warehouse Lead",role:"hod",dept:"Inventory"},
+  {id:"production",pass:"Cassidy@Prod2026",name:"Production Lead",role:"hod",dept:"Production"},
+  {id:"quality",pass:"Cassidy@Quality2026",name:"Quality & Compliance Lead",role:"hod",dept:"Quality"},
+  {id:"rnd",pass:"Cassidy@RnD2026",name:"R&D / Product Dev Lead",role:"hod",dept:"RnD"},
+  {id:"procurement",pass:"Cassidy@Procure2026",name:"Procurement Lead",role:"hod",dept:"Procurement"},
+  {id:"design",pass:"Cassidy@Design2026",name:"Design & Packaging Lead",role:"hod",dept:"Design"},
+  {id:"finance",pass:"Cassidy@Finance2026",name:"Finance & Accounts Lead",role:"hod",dept:"Finance"},
+  {id:"hr",pass:"Cassidy@HR2026",name:"HR & People Lead",role:"hod",dept:"HR"},
+  {id:"operations",pass:"Cassidy@Ops2026",name:"Operations / PMO Lead",role:"hod",dept:"Operations"}
+];
+
+/* ---------- SCORING ENGINE ---------- */
+function kpiScore(k,actual){
+  const t=k.target,w=k.weight,a=parseFloat(actual);
+  if(isNaN(a)||a===0)return 0;
+  if(t===0)return w;
+  let raw=k.lowerIsBetter?(t/a)*w:(a/t)*w;
+  return Math.min(w,raw);
+}
+function kpiValueFromRec(key,k,d){
+  // d[k.id] may be {r:[...],v:n} (raw model) OR a plain number (legacy/direct)
+  const rec=d[k.id];
+  if(rec===undefined||rec===null) return 0;
+  if(typeof rec==='object'){ return (rec.v!==undefined)?rec.v:0; }
+  return parseFloat(rec)||0;
+}
+function deptScore(key,d,mi){const kp=(mi!==undefined)?kpisFor(key,mi):(DEPT_KPIS[key]||[]);let tot=0;kp.forEach(k=>tot+=kpiScore(k,kpiValueFromRec(key,k,d)));return parseFloat(tot.toFixed(1));}
+function statusBand(s){if(s>=85)return{txt:'REWARD / SCALE',cls:'green',emoji:'🟢'};if(s>=70)return{txt:'MONITOR',cls:'amber',emoji:'🟡'};return{txt:'ACTION REQUIRED',cls:'red',emoji:'🔴'};}
+function kpiStatus(k,a){const s=kpiScore(k,a);if(parseFloat(a||0)===0)return{txt:'— No Data',cls:'gray'};if(s>=k.weight*0.9)return{txt:'✅ ON TRACK',cls:'green'};if(s>=k.weight*0.7)return{txt:'⚠️ WATCH',cls:'amber'};return{txt:'❌ OFF TRACK',cls:'red'};}
+function getDept(k){return DEPARTMENTS.find(d=>d.key===k);}
+
+/* =================================================================
+   STORAGE LAYER — Supabase cloud sync with local cache mirror
+   -----------------------------------------------------------------
+   - All reads are instant (from CACHE).
+   - All writes go to CACHE + push to Supabase.
+   - A background poller refreshes CACHE from Supabase so every
+     device (HOD laptops, CEO phone) sees live updates.
+   - If no cloud is configured, it silently falls back to
+     localStorage so the file still works offline / on one PC.
+   ================================================================= */
+const PFX='cassidy_v1';
+
+/* =================================================================
+   CLOUD CONFIG — choose ONE backend, or leave blank for single-PC.
+   -----------------------------------------------------------------
+   OPTION 1: FIREBASE (Realtime Database)  ← recommended
+     Set FIREBASE_DB_URL to your database URL. Done.
+   OPTION 2: SUPABASE
+     Set SUPABASE_URL + SUPABASE_KEY.
+   If both are blank, the app saves to this browser only (local mode).
+   ================================================================= */
+
+/* ---- OPTION 1: FIREBASE ---- paste your Realtime Database URL ---- */
+const FIREBASE_DB_URL = ""; // leave blank — Cassidy uses Supabase
+
+/* ---- OPTION 2: SUPABASE ---- paste URL + anon key ---- */
+const SUPABASE_URL = "PASTE_YOUR_SUPABASE_URL_HERE";       // e.g. https://abcd1234.supabase.co
+const SUPABASE_KEY = "PASTE_YOUR_SUPABASE_ANON_KEY_HERE";  // the public anon key
+
+const USE_FIREBASE = FIREBASE_DB_URL.indexOf("http")===0;
+const USE_SUPABASE = !USE_FIREBASE && SUPABASE_URL.indexOf("http")===0 && SUPABASE_KEY.length>20;
+const CLOUD_ON = USE_FIREBASE || USE_SUPABASE;
+
+const CACHE={};            // k -> value(object)
+let CLOUD_READY=false;
+
+/* Firebase keys can't contain . $ # [ ] / — encode our "::" keys safely */
+function fbKey(k){ return encodeURIComponent(k).replace(/\./g,'%2E'); }
+
+/* low-level cloud helpers */
+async function cloudGetAll(){
+  if(USE_FIREBASE){
+    const r=await fetch(FIREBASE_DB_URL+"/kpi_store.json");
+    if(!r.ok) throw new Error("firebase read "+r.status);
+    const obj=await r.json();
+    if(!obj) return [];
+    return Object.keys(obj).map(fk=>({k:decodeURIComponent(fk),v:obj[fk]}));
+  } else {
+    const r=await fetch(SUPABASE_URL+"/rest/v1/kpi_store?select=k,v",{
+      headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
+    if(!r.ok) throw new Error("cloud read "+r.status);
+    return await r.json();
+  }
+}
+async function cloudPut(k,v){
+  if(USE_FIREBASE){
+    const r=await fetch(FIREBASE_DB_URL+"/kpi_store/"+fbKey(k)+".json",{
+      method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(v)});
+    if(!r.ok){const t=await r.text();throw new Error("firebase write "+r.status+" "+t);}
+  } else {
+    const r=await fetch(SUPABASE_URL+"/rest/v1/kpi_store",{
+      method:"POST",
+      headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,
+        "Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},
+      body:JSON.stringify({k:k,v:v,updated_at:new Date().toISOString()})});
+    if(!r.ok){const t=await r.text();throw new Error("cloud write "+r.status+" "+t);}
+  }
+}
+
+/* cache <-> persistence bridge */
+function lsLoadCache(){
+  for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);
+    if(key&&key.indexOf(PFX+'::')===0){try{CACHE[key]=JSON.parse(localStorage.getItem(key));}catch(e){}}}
+}
+function persist(k,v){
+  CACHE[k]=v;
+  try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}
+  if(CLOUD_ON){ cloudPut(k,v).catch(err=>console.warn("cloud push failed (will retry on next save):",err.message)); }
+}
+function readCache(k){ return CACHE[k]!==undefined?CACHE[k]:null; }
+
+async function cloudRefresh(){
+  if(!CLOUD_ON) return;
+  try{
+    const rows=await cloudGetAll();
+    rows.forEach(row=>{ CACHE[row.k]=row.v; try{localStorage.setItem(row.k,JSON.stringify(row.v));}catch(e){} });
+    CLOUD_READY=true;
+  }catch(e){ console.warn("cloud refresh failed:",e.message); }
+}
+
+/* keys */
+const dKey=(d,m)=>`${PFX}::data::${d}::${CURRENT_FY}::${m}`;
+const mKey=(d,m)=>`${PFX}::meta::${d}::${CURRENT_FY}::${m}`;
+const aKey=(d,m)=>`${PFX}::audit::${d}::${CURRENT_FY}::${m}`;
+const LOG_KEY=PFX+'::txlog';
+const OTP_KEY=PFX+'::otps';
+const DYN_KEY=PFX+'::users';
+
+/* ---------- DATA + META ---------- */
+function getData(d,m){return readCache(dKey(d,m))||{};}
+function getMeta(d,m){return readCache(mKey(d,m))||null;}
+function saveDataRec(d,m,data,meta){persist(dKey(d,m),data);persist(mKey(d,m),meta);}
+
+/* ---------- TRANSACTION LOG ---------- */
+function getLog(){return readCache(LOG_KEY)||[];}
+function addLog(entry){const l=getLog();l.unshift(Object.assign({at:new Date().toISOString()},entry));persist(LOG_KEY,l.slice(0,500));}
+function deptLog(dept){return getLog().filter(x=>x.dept===dept);}
+
+/* ---------- AUDIT RECORDS ---------- */
+function getAudit(d,m){return readCache(aKey(d,m))||null;}
+function saveAudit(d,m,rec){persist(aKey(d,m),rec);}
+
+/* ---------- OTP STORE ---------- */
+function getOtps(){return readCache(OTP_KEY)||[];}
+function issueOtp(dept,mi,by){
+  const code=(''+Math.floor(100000+Math.random()*900000));
+  const list=getOtps().filter(o=>!(o.dept===dept&&o.mi===mi));
+  list.unshift({code,dept,mi,by,at:new Date().toISOString(),used:false});
+  persist(OTP_KEY,list.slice(0,100));
+  return code;
+}
+function consumeOtp(dept,mi,code){
+  const list=getOtps();
+  const o=list.find(x=>x.dept===dept&&x.mi===mi&&x.code===code&&!x.used);
+  if(!o)return false;
+  o.used=true;o.usedAt=new Date().toISOString();
+  persist(OTP_KEY,list);
+  return true;
+}
+
+/* ---------- DYNAMIC USERS ---------- */
+function getDynUsers(){return readCache(DYN_KEY)||[];}
+function saveDynUsers(list){persist(DYN_KEY,list);}
+function allUsers(){return USERS.concat(getDynUsers());}
+
+/* =================================================================
+   EDITABLE KPI CONFIG (CEO/Director can edit the whole model)
+   Stored under one key; overrides the built-in defaults when present.
+   ================================================================= */
+/* =================================================================
+   MONTH-VERSIONED KPI CONFIG
+   -----------------------------------------------------------------
+   Edits made in the KPI Editor apply FROM a chosen month onward.
+   Past months keep the KPI definitions (and scores) they had then.
+   Stored as a list of snapshots: [{fromMi, DEPARTMENTS, DEPT_KPIS,
+   KPI_INPUTS, KPI_GUIDE, savedAt, by}], sorted by fromMi.
+   ================================================================= */
+const CFGS_KEY=PFX+'::configs';
+const CFG_KEY_LEGACY=PFX+'::config';   // old single-config key (migrated)
+const DEFAULT_CONFIG={
+  DEPARTMENTS:JSON.parse(JSON.stringify(DEPARTMENTS)),
+  DEPT_KPIS:JSON.parse(JSON.stringify(DEPT_KPIS)),
+  KPI_INPUTS:JSON.parse(JSON.stringify(KPI_INPUTS)),
+  KPI_GUIDE:JSON.parse(JSON.stringify(KPI_GUIDE))
+};
+function getCfgs(){
+  let list=readCache(CFGS_KEY);
+  if(!Array.isArray(list)){
+    // migrate legacy single config (if any) as effective-from-April
+    const legacy=readCache(CFG_KEY_LEGACY);
+    list=legacy&&legacy.DEPT_KPIS?[{fromMi:0,DEPARTMENTS:legacy.DEPARTMENTS,DEPT_KPIS:legacy.DEPT_KPIS,KPI_INPUTS:legacy.KPI_INPUTS||{},KPI_GUIDE:legacy.KPI_GUIDE||{},savedAt:new Date().toISOString(),by:'migrated'}]:[];
+  }
+  return list.slice().sort((a,b)=>a.fromMi-b.fromMi);
+}
+function saveCfgs(list){persist(CFGS_KEY,list.slice().sort((a,b)=>a.fromMi-b.fromMi));}
+/* The config snapshot in force for a given month */
+function cfgFor(mi){
+  const list=getCfgs();let best=null;
+  list.forEach(c=>{if(c.fromMi<=mi)best=c;});
+  return best||DEFAULT_CONFIG;
+}
+/* Month-aware accessors — use these wherever a month is known */
+function kpisFor(dept,mi){return (cfgFor(mi).DEPT_KPIS||{})[dept]||[];}
+function inputsFor(dept,mi){return ((cfgFor(mi).KPI_INPUTS||{})[dept])||{};}
+function guideFor(dept,mi){return ((cfgFor(mi).KPI_GUIDE||{})[dept])||{};}
+/* Globals = the LATEST effective snapshot (current structure for dashboards) */
+function loadConfig(){
+  const c=cfgFor(11);
+  DEPARTMENTS=JSON.parse(JSON.stringify(c.DEPARTMENTS||DEFAULT_CONFIG.DEPARTMENTS));
+  DEPT_KPIS=JSON.parse(JSON.stringify(c.DEPT_KPIS||DEFAULT_CONFIG.DEPT_KPIS));
+  KPI_INPUTS=JSON.parse(JSON.stringify(c.KPI_INPUTS||DEFAULT_CONFIG.KPI_INPUTS));
+  KPI_GUIDE=JSON.parse(JSON.stringify(c.KPI_GUIDE||DEFAULT_CONFIG.KPI_GUIDE));
+}
+/* Save a snapshot effective from a chosen month (replaces same-month snapshot) */
+function saveCfgVersion(fromMi,snap){
+  let list=getCfgs().filter(c=>c.fromMi!==fromMi);
+  list.push({fromMi:fromMi,DEPARTMENTS:snap.DEPARTMENTS,DEPT_KPIS:snap.DEPT_KPIS,KPI_INPUTS:snap.KPI_INPUTS,KPI_GUIDE:snap.KPI_GUIDE,savedAt:new Date().toISOString(),by:session()?session().name:'?'});
+  saveCfgs(list);
+  loadConfig();
+}
+function deleteCfgVersion(fromMi){saveCfgs(getCfgs().filter(c=>c.fromMi!==fromMi));loadConfig();}
+function resetConfig(){saveCfgs([]);loadConfig();}
+
+/* =================================================================
+   APRIL SEED — your uploaded data, auto-loaded ONCE on first run.
+   After that it is normal editable data.
+   ================================================================= */
+const PREFILL_APRIL={};
+function seedAprilOnce(){
+  if(readCache(PFX+'::seeded')) return;            // only once, ever
+  const mi=0; // April
+  Object.keys(PREFILL_APRIL).forEach(function(dept){
+    if(getMeta(dept,mi)) return;                    // don't overwrite real entries
+    const fields=PREFILL_APRIL[dept];const data={};
+    kpisFor(dept,0).forEach(function(k){
+      const raw=fields[k.id]||[];
+      const v=computeKpiValue(dept,k.id,raw,0);
+      data[k.id]={r:raw,v:v};
+    });
+    const sc=deptScore(dept,data,0);
+    saveDataRec(dept,mi,data,{savedAt:new Date().toISOString(),by:'April Import',score:sc,
+      summary:{ach:'',dev:'',root:'',risk:'',sup:''},edited:false});
+    addLog({dept:dept,month:'Apr',mi:mi,by:'System',action:'NEW ENTRY',detail:'April data imported, score '+sc,score:sc});
+  });
+  persist(PFX+'::seeded',true);
+}
+function periodDeptScore(dept,mode,mi,qk){
+  if(mode==='monthly')return deptScore(dept,getData(dept,mi),mi);
+  const idx=mode==='quarterly'?FISCAL_QUARTERS[qk]:FISCAL_MONTHS.map((_,i)=>i);
+  const ss=idx.map(i=>getMeta(dept,i)?deptScore(dept,getData(dept,i),i):null).filter(s=>s!==null);
+  return ss.length?parseFloat((ss.reduce((a,b)=>a+b,0)/ss.length).toFixed(1)):0;
+}
+
+/* ---------- AUTH / ROUTING ---------- */
+function session(){try{return JSON.parse(sessionStorage.getItem('cassidy_session'));}catch(e){return null;}}
+function doLogin(){
+  const id=document.getElementById('uid').value.trim().toLowerCase();
+  const p=document.getElementById('upass').value;
+  const u=allUsers().find(x=>(x.id===id||(x.email&&x.email.toLowerCase()===id))&&x.pass===p);
+  if(u){sessionStorage.setItem('cassidy_session',JSON.stringify({id:u.id,name:u.name,role:u.role,dept:u.dept,email:u.email||''}));route();}
+  else{document.getElementById('loginErr').classList.add('show');document.getElementById('upass').value='';}
+}
+function logout(){clearDirty();sessionStorage.removeItem('cassidy_session');route();}
+function show(id){['login','emp','ceo','audit'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.getElementById('wm').classList.toggle('hidden',id==='login');}
+function route(){
+  const u=session();
+  if(!u){show('login');return;}
+  if(u.role==='ceo'||u.role==='director'){show('ceo');ceoInit();}
+  else if(u.role==='auditor'){show('audit');audInit();}
+  else{show('emp');empInit();}
+}
+/* ---------- LIVE REFRESH: re-render whatever view is on screen ---------- */
+/* =================================================================
+   EDIT-SAFE REFRESH
+   A global "dirty" flag: the moment a user touches ANY input in a
+   form-bearing screen, we stop auto-refreshing that screen until they
+   save (which clears the flag). This protects employee entry, auditor
+   marking, KPI editor and admin forms from being wiped by cloud sync.
+   ================================================================= */
+let FORM_DIRTY=false;
+function markDirty(){ FORM_DIRTY=true; }
+function clearDirty(){ FORM_DIRTY=false; }
+// capture any input/change/keydown anywhere = user is working in a form
+document.addEventListener('input', function(e){
+  const t=e.target;
+  if(t && (t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT')) markDirty();
+}, true);
+document.addEventListener('change', function(e){
+  const t=e.target;
+  if(t && (t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT')) markDirty();
+}, true);
+
+function isUserEditing(){
+  const a=document.activeElement;
+  if(a && (a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.tagName==='SELECT')) return true;
+  return false;
+}
+function refreshActiveView(){
+  const u=session();if(!u)return;
+  // The login dropdowns for CEO period (#ceoMonth etc.) are navigation, not data —
+  // but to be safe, ANY active typing or a dirty form blocks the auto-refresh.
+  if(!document.getElementById('ceo').classList.contains('hidden')){
+    if(document.getElementById('modal').classList.contains('show')) return;
+    // KPI editor, Excel and admin views have forms — never auto-wipe them
+    if(['kpiedit','dataio','admin'].indexOf(CEO_VIEW)>=0) return;
+    if(isUserEditing()||FORM_DIRTY) return;
+    ceoRender();
+  } else if(!document.getElementById('emp').classList.contains('hidden')){
+    if(isUserEditing()||FORM_DIRTY) return;   // HOD entering data
+    empLoad();
+  } else if(!document.getElementById('audit').classList.contains('hidden')){
+    if(isUserEditing()||FORM_DIRTY) return;   // auditor marking verdicts/notes
+    audLoad();
+  }
+}
+
+/* ---------- SYNC STATUS PILL ---------- */
+function setSync(state){
+  let el=document.getElementById('syncPill');
+  if(!el){el=document.createElement('div');el.id='syncPill';
+    el.style.cssText='position:fixed;bottom:16px;left:20px;z-index:999;font-size:11px;font-weight:600;padding:6px 12px;border-radius:20px;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.12)';
+    document.body.appendChild(el);}
+  if(state==='off'){el.style.display='none';return;}
+  el.style.display='block';
+  if(state==='ok'){el.style.background='#e7f5ee';el.style.color='#2e9e6b';el.textContent='● Cloud synced';}
+  else if(state==='sync'){el.style.background='#fff7e6';el.style.color='#7a5b00';el.textContent='↻ Syncing…';}
+  else if(state==='err'){el.style.background='#fbe9e5';el.style.color='#c0392b';el.textContent='⚠ Offline — saved locally';}
+}
+
+/* ---------- BACKGROUND POLLER ---------- */
+let POLL=null;
+function startPoller(){
+  if(!CLOUD_ON||POLL)return;
+  POLL=setInterval(async()=>{
+    if(document.getElementById('modal') && document.getElementById('modal').classList.contains('show')) return; // don't disrupt a drilldown
+    setSync('sync');
+    try{ await cloudRefresh(); loadConfig(); setSync('ok'); refreshActiveView(); }
+    catch(e){ setSync('err'); }
+  }, 6000);
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!document.getElementById('login').classList.contains('hidden'))doLogin();});
+
+/* =================================================================
+   EMPLOYEE VIEW
+   ================================================================= */
+let EMP_DEPT=null;const C=351.86;
+function empInit(){
+  clearDirty();
+  const u=session();EMP_DEPT=u.dept;const d=getDept(EMP_DEPT);
+  document.getElementById('empUname').textContent=u.name;
+  document.getElementById('empBadge').textContent=(d?d.icon+' ':'')+(d?d.name:EMP_DEPT);
+  document.getElementById('empTitle').textContent=(d?d.name:EMP_DEPT)+' — KPI Entry';
+  document.getElementById('empHeroDept').textContent=(d?d.icon+' '+d.name:EMP_DEPT);
+  document.getElementById('empFY').textContent=CURRENT_FY;
+  document.getElementById('empFY2').textContent=CURRENT_FY;
+  const ms=document.getElementById('empMonth');ms.innerHTML='';
+  FISCAL_MONTHS.forEach((m,i)=>{const o=document.createElement('option');o.value=i;o.textContent=m;ms.appendChild(o);});
+  let last=0;for(let i=0;i<12;i++)if(getMeta(EMP_DEPT,i))last=i;ms.value=last;
+  empLoad();
+}
+function empLoad(){
+  const mi=+document.getElementById('empMonth').value;
+  const kpis=kpisFor(EMP_DEPT,mi);const data=getData(EMP_DEPT,mi);const meta=getMeta(EMP_DEPT,mi);
+  const tag=document.getElementById('empTag');
+  if(meta){tag.className='submit-tag tag-yes';tag.textContent='\u2713 Submitted';}else{tag.className='submit-tag tag-no';tag.textContent='\u25cb Not submitted';}
+  document.getElementById('empKpis').innerHTML=kpis.map((k,idx)=>{
+    const spec=inputsFor(EMP_DEPT,mi)[k.id]||{f:[[k.label,k.unit]],fx:'direct'};
+    const rec=data[k.id];const raw=(rec&&typeof rec==='object'&&rec.r)?rec.r:[];
+    const fieldsHtml=spec.f.map((fld,fi)=>`
+      <div class="raw-field">
+        <label>${fld[0]}</label>
+        <div class="raw-in"><input type="number" step="any" id="raw_${k.id}_${fi}" value="${raw[fi]!==undefined?raw[fi]:''}" placeholder="0" oninput="empCalc()"/><span class="raw-unit">${fld[1]}</span></div>
+      </div>`).join('');
+    return `<div class="kpi-card">
+      <div class="kpi-cardhead">
+        <div class="kpi-meta"><div class="kpi-name">KPI ${idx+1}: ${k.label}</div>
+          <div class="kpi-tgt">\ud83c\udfaf Target: ${k.target}${k.unit} \u00b7 Weight ${k.weight}% ${k.lowerIsBetter?'\u00b7 lower is better':''}</div></div>
+        <div class="kpi-calcbox">
+          <div class="calc-row"><span class="calc-lbl">Calculated KPI</span><span class="calc-val" id="cv_${k.id}">0</span><span class="calc-unit">${k.unit}</span></div>
+          <div class="calc-row"><span class="calc-lbl">Score</span><span class="calc-score" id="sc_${k.id}">0</span><span class="calc-unit">/ ${k.weight}</span></div>
+          <span class="kstatus ks-gray" id="st_${k.id}">\u2014 No Data</span>
+        </div>
+      </div>
+      <div class="raw-grid">${fieldsHtml}</div>
+      <div class="kpi-bar"><div class="kpi-fill" id="bar_${k.id}" style="width:0%;background:var(--mist)"></div></div>
+    </div>`;
+  }).join('');
+  // load structured summary
+  const sm=(meta&&meta.summary)?meta.summary:{};
+  document.getElementById('sm_ach').value=sm.ach||'';
+  document.getElementById('sm_dev').value=sm.dev||'';
+  document.getElementById('sm_root').value=sm.root||'';
+  document.getElementById('sm_risk').value=sm.risk||'';
+  document.getElementById('sm_sup').value=sm.sup||'';
+  // lock banner + OTP visibility (editing an already-submitted month is locked)
+  const aud=getAudit(EMP_DEPT,mi);
+  const lb=document.getElementById('empLockBanner');
+  if(meta){
+    document.getElementById('empOtpWrap').style.display='block';
+    lb.innerHTML='<div style="background:#fff7e6;border:1px solid #f0d68a;border-radius:12px;padding:14px 18px;margin-bottom:16px;font-size:13px;color:#7a5b00">🔒 <strong>'+FISCAL_MONTHS[mi]+'</strong> is already submitted'+(aud&&aud.locked?' and <strong>audit-locked</strong>':'')+'. To change any value you must enter a <strong>Director or Auditor OTP</strong> in the save box below. All edits are recorded in the transaction log.</div>';
+  } else {
+    document.getElementById('empOtpWrap').style.display='none';
+    lb.innerHTML='';
+    document.getElementById('empOtp').value='';
+  }
+  empOtpMsg('',false);
+  empGuideRender();
+  empAuditRender(mi);
+  empTxLogRender();
+  empCalc();empSummary();empHistory();
+}
+function empAuditRender(mi){
+  document.getElementById('empAudMonth').textContent=FISCAL_MONTHS[mi];
+  const aud=getAudit(EMP_DEPT,mi);const box=document.getElementById('empAudit');
+  if(!aud){box.innerHTML='<div class="empty">No audit done for this month yet.</div>';return;}
+  const kpis=kpisFor(EMP_DEPT,mi);
+  const verdictPill=aud.locked?'<span class="pill p-green">🔒 AUDIT LOCKED (final)</span>':'<span class="pill p-amber">In review</span>';
+  let html='<div style="padding:8px 16px 4px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:var(--mist)">Audited by '+esc(aud.by||'Auditor')+' · '+new Date(aud.at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'2-digit'})+'</span>'+verdictPill+'</div>';
+  html+='<table class="gtable"><thead><tr><th>KPI</th><th>Auditor Verdict</th><th>Query / Note</th></tr></thead><tbody>';
+  html+=kpis.map(function(k){var r=(aud.marks||{})[k.id]||{};var v=r.verdict||'—';
+    var cls=v==='Pass'?'ks-green':v==='Fail'?'ks-red':v==='Query'?'ks-amber':'ks-gray';
+    var em=v==='Pass'?'✅':v==='Fail'?'❌':v==='Query'?'❓':'—';
+    return '<tr><td class="gk">'+k.label+'</td><td><span class="kstatus '+cls+'">'+em+' '+v+'</span></td><td>'+(r.note?esc(r.note):'<span style="color:var(--mist)">—</span>')+'</td></tr>';
+  }).join('');
+  html+='</tbody></table>';
+  if(aud.overall){html+='<div style="padding:12px 16px"><div style="font-size:11px;color:var(--mist);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px">Overall Auditor Remark</div><div class="sugg-txt">'+esc(aud.overall)+'</div></div>';}
+  box.innerHTML=html;
+}
+function empTxLogRender(){
+  const logs=deptLog(EMP_DEPT).slice(0,30);const box=document.getElementById('empTxLog');
+  if(!logs.length){box.innerHTML='<div class="empty">No transactions recorded yet.</div>';return;}
+  box.innerHTML='<table class="gtable"><thead><tr><th>Date & Time</th><th>Month</th><th>Action</th><th>Detail</th><th>By</th></tr></thead><tbody>'+
+    logs.map(function(l){var actcol=l.action.indexOf('EDIT')>=0?'var(--amber)':l.action.indexOf('AUDIT')>=0?'var(--teal)':'var(--green)';
+      return '<tr><td style="white-space:nowrap;color:var(--mist);font-size:12px">'+new Date(l.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</td>'+
+      '<td>'+(l.month||'—')+'</td><td style="font-weight:600;color:'+actcol+'">'+esc(l.action)+'</td><td>'+esc(l.detail||'')+'</td><td style="color:var(--mist)">'+esc(l.by||'')+'</td></tr>';
+    }).join('')+'</tbody></table>';
+}
+function empMi(){return +((document.getElementById('empMonth')||{}).value||0);}
+function empReadRaw(k){
+  const mi=empMi();
+  const spec=inputsFor(EMP_DEPT,mi)[k.id]||{f:[[k.label,k.unit]],fx:'direct'};
+  const raw=spec.f.map((_,fi)=>{const el=document.getElementById('raw_'+k.id+'_'+fi);return el?(parseFloat(el.value)||0):0;});
+  const v=computeKpiValue(EMP_DEPT,k.id,raw,mi);
+  return {raw,v};
+}
+function empCalc(){
+  const kpis=kpisFor(EMP_DEPT,empMi());let tot=0;
+  kpis.forEach(k=>{
+    const {raw,v}=empReadRaw(k);const s=kpiScore(k,v);tot+=s;
+    document.getElementById('cv_'+k.id).textContent=v;
+    const scEl=document.getElementById('sc_'+k.id);scEl.textContent=s.toFixed(1);
+    const st=kpiStatus(k,v);
+    scEl.style.color=st.cls==='green'?'var(--green)':st.cls==='amber'?'var(--amber)':st.cls==='red'?'var(--red)':'var(--mist)';
+    const stEl=document.getElementById('st_'+k.id);stEl.className='kstatus ks-'+st.cls;stEl.textContent=st.txt;
+    const pct=Math.min((s/k.weight)*100,100);const bar=document.getElementById('bar_'+k.id);bar.style.width=pct+'%';
+    bar.style.background=st.cls==='green'?'var(--green)':st.cls==='amber'?'var(--amber)':st.cls==='red'?'var(--red)':'var(--mist)';
+  });
+  tot=parseFloat(tot.toFixed(1));
+  document.getElementById('empRingScore').textContent=Math.round(tot);
+  const rf=document.getElementById('empRing');rf.style.strokeDashoffset=C-(Math.min(tot,100)/100)*C;
+  const b=statusBand(tot);rf.style.stroke=b.cls==='green'?'var(--green)':b.cls==='amber'?'var(--gold)':'var(--red)';
+  const hs=document.getElementById('empHeroStatus');hs.className='statuspill sp-'+b.cls;hs.textContent=b.emoji+' '+b.txt;
+  document.getElementById('empHeroSub').textContent=tot>=85?'Excellent \u2014 your department is exceeding targets this month.':tot>=70?'On watch \u2014 a few KPIs need a push to hit reward band.':tot>0?'Action needed \u2014 several KPIs are below target.':'Enter your raw data below to auto-calculate your score.';
+  empSummary();
+}
+function empSummary(){
+  const kpis=kpisFor(EMP_DEPT,empMi());let tot=0;
+  const rows=kpis.map(k=>{
+    const {v}=empReadRaw(k);const s=kpiScore(k,v);tot+=s;const st=kpiStatus(k,v);
+    const col=st.cls==='green'?'var(--green)':st.cls==='amber'?'var(--amber)':st.cls==='red'?'var(--red)':'var(--mist)';
+    return `<tr><td style="font-weight:500">${k.label}</td><td>${k.weight}%</td><td>${k.target}${k.unit}</td>
+      <td style="font-weight:600">${v}${k.unit}</td><td style="font-weight:700;color:${col};font-family:Georgia,serif">${s.toFixed(1)}</td>
+      <td><span class="kstatus ks-${st.cls}">${st.txt}</span></td></tr>`;
+  }).join('');
+  tot=parseFloat(tot.toFixed(1));const b=statusBand(tot);
+  const col=b.cls==='green'?'var(--green)':b.cls==='amber'?'var(--amber)':'var(--red)';
+  document.getElementById('empSummary').innerHTML=`
+    <table><thead><tr><th>KPI Name</th><th>Wt</th><th>Target</th><th>Actual</th><th>Score</th><th>Status</th></tr></thead>
+    <tbody>${rows}
+      <tr style="background:#faf8f3"><td style="font-weight:700">\ud83c\udfc6 DEPARTMENT TOTAL SCORE</td><td></td><td></td><td></td>
+        <td style="font-weight:700;font-size:16px;color:${col};font-family:Georgia,serif">${tot}</td>
+        <td><span class="pill p-${b.cls}">${b.emoji} ${b.txt}</span></td></tr>
+    </tbody></table>`;
+}
+function empGuideRender(){
+  const mi=empMi();
+  const kpis=kpisFor(EMP_DEPT,mi);const g=guideFor(EMP_DEPT,mi);
+  document.getElementById('empGuide').innerHTML=
+    '<table class="gtable"><thead><tr><th>KPI Name</th><th>Data Source</th><th>Calculation Method</th><th>Remark</th></tr></thead><tbody>'+
+    kpis.map(function(k){var gg=g[k.id]||{src:'\u2014',calc:k.method||'\u2014',rem:''};
+      var rem=k.lowerIsBetter?'<span class="grem grem-down">\u2193 Lower = Better</span>':'<span class="grem grem-up">\u2191 Higher = Better</span>';
+      return '<tr><td class="gk">'+k.label+'</td><td>'+esc(gg.src)+'</td><td>'+esc(gg.calc)+'</td><td>'+rem+'</td></tr>';
+    }).join('')+'</tbody></table>';
+}
+function empSave(){
+  const mi=+document.getElementById('empMonth').value;const kpis=kpisFor(EMP_DEPT,mi);
+  const prevMeta=getMeta(EMP_DEPT,mi);
+  const aud=getAudit(EMP_DEPT,mi);
+  // Locked if a prior submission exists OR the month is audit-locked. First-time entry is free.
+  const isEdit = !!prevMeta;
+  if(isEdit){
+    const code=(document.getElementById('empOtp').value||'').trim();
+    if(!code){ empOtpMsg('\u26a0\ufe0f This month already has data. Editing past data needs a Director/Auditor OTP. Enter the 6-digit code.',true); return; }
+    if(!consumeOtp(EMP_DEPT,mi,code)){ empOtpMsg('\u274c Invalid or already-used OTP. Ask the Director or Auditor to issue a fresh code.',true); return; }
+  }
+  const data={};
+  kpis.forEach(k=>{const {raw,v}=empReadRaw(k);data[k.id]={r:raw,v:v};});
+  const sc=deptScore(EMP_DEPT,data,mi);
+  const summary={
+    ach:document.getElementById('sm_ach').value.trim(),
+    dev:document.getElementById('sm_dev').value.trim(),
+    root:document.getElementById('sm_root').value.trim(),
+    risk:document.getElementById('sm_risk').value.trim(),
+    sup:document.getElementById('sm_sup').value.trim()
+  };
+  const prevScore = prevMeta?prevMeta.score:null;
+  saveDataRec(EMP_DEPT,mi,data,{savedAt:new Date().toISOString(),by:session().name,score:sc,summary:summary,edited:isEdit});
+  // Transaction log
+  addLog({dept:EMP_DEPT,month:FISCAL_MONTHS[mi],mi:mi,by:session().name,
+    action:isEdit?'EDIT (OTP-approved)':'NEW ENTRY',
+    detail:isEdit?('Score '+(prevScore!==null?prevScore:'?')+' \u2192 '+sc):('Submitted, score '+sc),
+    score:sc});
+  document.getElementById('empOtp').value='';
+  empOtpMsg('',false);
+  clearDirty();
+  const m=document.getElementById('empSaved');m.classList.add('show');setTimeout(()=>m.classList.remove('show'),4500);
+  empLoad();
+}
+function empOtpMsg(t,show){const e=document.getElementById('empOtpMsg');e.textContent=t;e.style.display=show?'block':'none';}
+function empHistory(){
+  document.getElementById('empHist').innerHTML=FISCAL_MONTHS.map((m,i)=>{
+    const meta=getMeta(EMP_DEPT,i);
+    if(!meta)return `<tr><td>${m}</td><td style="color:var(--mist)">\u2014</td><td><span style="color:var(--mist);font-size:12px">Not submitted</span></td><td style="color:var(--mist)">\u2014</td></tr>`;
+    const sc=deptScore(EMP_DEPT,getData(EMP_DEPT,i),i);const b=statusBand(sc);
+    const cls=b.cls==='green'?'ks-green':b.cls==='amber'?'ks-amber':'ks-red';
+    const dt=new Date(meta.savedAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'2-digit'});
+    const col=b.cls==='green'?'var(--green)':b.cls==='amber'?'var(--amber)':'var(--red)';
+    return `<tr><td style="font-weight:600">${m}</td><td style="font-weight:700;font-size:16px;color:${col};font-family:Georgia,serif">${sc}</td><td><span class="mini-pill ${cls}">${b.emoji} ${b.txt}</span></td><td style="color:var(--mist);font-size:12px">${dt}</td></tr>`;
+  }).join('');
+  // chart: my score each month
+  const vals=FISCAL_MONTHS.map((_,i)=>getMeta(EMP_DEPT,i)?deptScore(EMP_DEPT,getData(EMP_DEPT,i),i):0);
+  const ch=document.getElementById('empChart');
+  if(ch) ch.innerHTML=barChartSVG(FISCAL_MONTHS,vals,{max:100,colorFn:bandColor});
+}
+
+/* =================================================================
+   CEO VIEW
+   ================================================================= */
+let CEO_VIEW='overview';let ceoTimer=null;
+function ceoInit(){
+  const u=session();
+  document.getElementById('ceoName').textContent=u.name;
+  // sidebar role label + hide admin panel for non-CEO/Director (only CEO+Director allowed anyway)
+  const roleEl=document.querySelector('#ceo .ub .r');
+  if(roleEl) roleEl.textContent = u.role==='director'?'⚡ DIRECTOR · ADMIN':'⚡ CEO · ADMIN';
+  const ms=document.getElementById('ceoMonth');ms.innerHTML='';
+  FISCAL_MONTHS.forEach((m,i)=>{const o=document.createElement('option');o.value=i;o.textContent=m;ms.appendChild(o);});
+  let last=0;for(let i=0;i<12;i++)if(DEPARTMENTS.some(d=>getMeta(d.key,i)))last=i;ms.value=last;
+  CEO_VIEW='overview';
+  document.querySelector('#ceo .cctrls').style.visibility='visible';
+  document.querySelectorAll('#ceo .ni').forEach(e=>e.classList.toggle('active',e.dataset.v==='overview'));
+  document.getElementById('ceoTtl').textContent='Company Overview';
+  ceoRender();
+  if(ceoTimer)clearInterval(ceoTimer);
+  ceoTimer=setInterval(()=>{if(!document.getElementById('modal').classList.contains('show')&&!document.getElementById('ceo').classList.contains('hidden')&&['overview','depts','suggest','trend','audit','txlog'].indexOf(CEO_VIEW)>=0)ceoRender();},8000);
+}
+function ceoSetView(v){clearDirty();CEO_VIEW=v;document.querySelectorAll('#ceo .ni').forEach(e=>e.classList.toggle('active',e.dataset.v===v));
+  document.getElementById('ceoTtl').textContent={overview:'Company Overview',depts:'All Departments',suggest:'Suggestions Inbox',trend:'Yearly Trend',audit:'Audit Reports',txlog:'Transaction Log',admin:'Admin Panel — Department Access',kpiedit:'KPI Editor',dataio:'Excel Import / Export'}[v];
+  // period selectors only relevant to data views
+  const showPeriod=['overview','depts','suggest','trend'].indexOf(v)>=0;
+  document.querySelector('#ceo .cctrls').style.visibility=showPeriod?'visible':'hidden';
+  ceoRender();}
+function ceoOnMode(){const m=document.getElementById('ceoMode').value;
+  document.getElementById('ceoMonth').style.display=m==='monthly'?'':'none';
+  document.getElementById('ceoQuarter').style.display=m==='quarterly'?'':'none';ceoRender();}
+function ceoPeriodLabel(){const m=document.getElementById('ceoMode').value;
+  if(m==='monthly')return FISCAL_MONTHS[+document.getElementById('ceoMonth').value]+' · '+CURRENT_FY;
+  if(m==='quarterly')return document.getElementById('ceoQuarter').value+' · '+CURRENT_FY;return'Full Year · '+CURRENT_FY;}
+function ceoScoreFor(k){return periodDeptScore(k,document.getElementById('ceoMode').value,+document.getElementById('ceoMonth').value,document.getElementById('ceoQuarter').value);}
+function ceoHasData(k){const m=document.getElementById('ceoMode').value;
+  if(m==='monthly')return !!getMeta(k,+document.getElementById('ceoMonth').value);
+  const idx=m==='quarterly'?FISCAL_QUARTERS[document.getElementById('ceoQuarter').value]:FISCAL_MONTHS.map((_,i)=>i);
+  return idx.some(i=>getMeta(k,i));}
+function ceoRender(){
+  if(CEO_VIEW==='overview')ceoOverview();
+  else if(CEO_VIEW==='depts')ceoDepts();
+  else if(CEO_VIEW==='suggest')ceoSuggest();
+  else if(CEO_VIEW==='audit')ceoAudit();
+  else if(CEO_VIEW==='txlog')ceoTxLog();
+  else if(CEO_VIEW==='admin')ceoAdmin();
+  else if(CEO_VIEW==='kpiedit')ceoKpiEdit();
+  else if(CEO_VIEW==='dataio')ceoDataIO();
+  else ceoTrend();
+}
+
+function kc(l,v,u,cls,s){return `<div class="kc ${cls}"><div class="l">${l}</div><div class="v">${v} <small>${u}</small></div><div class="s">${s}</div></div>`;}
+function esc(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+
+function ceoOverview(){
+  const rows=DEPARTMENTS.map(d=>({d,sc:ceoScoreFor(d.key),has:ceoHasData(d.key)}));
+  const sub=rows.filter(r=>r.has);
+  const avg=sub.length?parseFloat((sub.reduce((a,r)=>a+r.sc,0)/sub.length).toFixed(1)):0;
+  const onT=sub.filter(r=>r.sc>=85).length,act=sub.filter(r=>r.sc<70).length;
+  const band=statusBand(avg);const sorted=[...rows].sort((a,b)=>b.sc-a.sc);
+  document.getElementById('ceoContent').innerHTML=`
+  <div class="pstrip"><div><div class="lbl">Reporting Period</div><div class="big">${ceoPeriodLabel()}</div></div>
+    <div style="text-align:right"><div class="lbl">Departments Reporting</div><div style="font-weight:600;color:var(--ink);font-size:15px;margin-top:2px">${sub.length} / ${DEPARTMENTS.length}</div></div></div>
+  <div class="kgrid">
+    ${kc('Company KPI Score',avg.toFixed(1),'/100',band.cls,band.emoji+' '+band.txt)}
+    ${kc('On Track (≥85)',onT,'depts','green','Reward / scale band')}
+    ${kc('Need Action (<70)',act,'depts',act>0?'red':'green',act>0?'Require CEO attention':'All clear')}
+    ${kc('Not Reported',DEPARTMENTS.length-sub.length,'depts',sub.length===DEPARTMENTS.length?'green':'amber','Awaiting submission')}
+  </div>
+  ${(function(){
+     if(!sub.length) return '';
+     const top=sorted.filter(r=>r.has)[0];
+     const bot=[...sorted.filter(r=>r.has)].reverse()[0];
+     return `<div class="top2">
+       <div class="topcard good"><div class="tbig">${top.sc}</div><div class="tl">\ud83c\udfc6 Top Performing Department</div><div class="tn">${top.d.icon} ${top.d.name}</div><div class="ts">Leading the company this period \u2014 reward / scale</div></div>
+       <div class="topcard bad"><div class="tbig">${bot.sc}</div><div class="tl">\u26a0\ufe0f Top Action Required</div><div class="tn">${bot.d.icon} ${bot.d.name}</div><div class="ts">Lowest score this period \u2014 needs CEO attention</div></div>
+     </div>`;})()}
+  <div class="cols">
+    <div class="card"><div class="ch"><div class="ct">Department Scorecard</div><span style="font-size:11px;color:var(--mist)">click a row to drill in →</span></div>
+      <div class="cb" style="padding:10px 14px"><table><thead><tr><th>#</th><th>Department</th><th>Score</th><th>Status</th></tr></thead><tbody>
+        ${sorted.map((r,i)=>{const b=statusBand(r.sc);const col=b.cls==='green'?'var(--green)':b.cls==='amber'?'var(--amber)':'var(--red)';
+          return `<tr class="dept-row" onclick="drill('${r.d.key}')"><td style="color:var(--mist)">${i+1}</td><td style="font-weight:500">${r.d.icon} ${r.d.name}</td>
+            <td><div class="sbar"><div class="strack"><div class="sfill" style="width:${r.has?Math.min(r.sc,100):0}%;background:${r.has?col:'var(--line)'}"></div></div><span class="snum" style="color:${r.has?col:'var(--mist)'}">${r.has?r.sc:'—'}</span></div></td>
+            <td>${r.has?`<span class="pill p-${b.cls}">${b.emoji} ${b.txt}</span>`:`<span class="pill p-gray">Not reported</span>`}</td></tr>`;}).join('')}
+      </tbody></table></div></div>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="card"><div class="ch"><div class="ct">Score Distribution</div></div><div class="cb" id="distBox"></div></div>
+      <div class="card"><div class="ch"><div class="ct">🚨 Watchlist</div></div><div class="cb" style="padding:8px 18px">
+        ${sorted.filter(r=>r.has&&r.sc<85).slice(0,5).map(r=>{const b=statusBand(r.sc);
+          return `<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f3f6f5;font-size:13px">
+            <span style="width:8px;height:8px;border-radius:50%;background:${b.cls==='red'?'var(--red)':'var(--amber)'};flex-shrink:0"></span>
+            <span style="flex:1">${r.d.icon} <strong>${r.d.name}</strong></span><span style="font-weight:700;color:${b.cls==='red'?'var(--red)':'var(--amber)'}">${r.sc}</span></div>`;}).join('')||'<div class="empty">All reporting departments are in the reward band 🎉</div>'}
+      </div></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:4px"><div class="ch"><div class="ct">📊 Department Score Comparison — ${ceoPeriodLabel()}</div></div>
+    <div class="cb" id="ceoBarChart"></div></div>`;
+  // distribution as horizontal bars (no chart lib)
+  const g=sub.filter(r=>r.sc>=85).length,a=sub.filter(r=>r.sc>=70&&r.sc<85).length,rd=sub.filter(r=>r.sc<70).length;
+  const mx=Math.max(g,a,rd,1);
+  document.getElementById('distBox').innerHTML=[['On Track ≥85',g,'var(--green)'],['Monitor 70–84',a,'var(--amber)'],['Action <70',rd,'var(--red)']].map(x=>
+    `<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span>${x[0]}</span><strong>${x[1]}</strong></div>
+     <div style="height:10px;background:var(--line);border-radius:5px;overflow:hidden"><div style="width:${(x[1]/mx)*100}%;height:100%;background:${x[2]};border-radius:5px;transition:width .5s"></div></div></div>`).join('');
+  // department comparison bar chart
+  const cbar=document.getElementById('ceoBarChart');
+  if(cbar){
+    const labels=sorted.map(r=>r.d.name.length>10?r.d.name.slice(0,9)+'…':r.d.name);
+    const vals=sorted.map(r=>r.has?r.sc:0);
+    cbar.innerHTML=barChartSVG(labels,vals,{max:100,colorFn:bandColor,h:240});
+  }
+}
+
+function ceoDepts(){
+  const rows=DEPARTMENTS.map(d=>({d,sc:ceoScoreFor(d.key),has:ceoHasData(d.key)}));
+  document.getElementById('ceoContent').innerHTML=`
+  <div class="pstrip"><div><div class="lbl">Reporting Period</div><div class="big">${ceoPeriodLabel()}</div></div></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:15px">
+    ${rows.map(r=>{const b=statusBand(r.sc);const col=b.cls==='green'?'var(--green)':b.cls==='amber'?'var(--amber)':'var(--red)';
+      return `<div class="card dept-row" onclick="drill('${r.d.key}')"><div style="padding:18px 20px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><span style="font-size:22px">${r.d.icon}</span>
+          ${r.has?`<span class="pill p-${b.cls}">${b.emoji} ${b.txt}</span>`:`<span class="pill p-gray">No data</span>`}</div>
+        <div style="font-weight:600;font-size:14px;color:var(--ink);margin-bottom:10px">${r.d.name}</div>
+        <div style="font-size:30px;font-weight:600;color:${r.has?col:'var(--mist)'};font-family:Georgia,serif">${r.has?r.sc:'—'}<small style="font-size:13px;color:var(--mist);font-family:inherit"> /100</small></div>
+        <div class="strack" style="margin-top:12px"><div class="sfill" style="width:${r.has?Math.min(r.sc,100):0}%;background:${r.has?col:'var(--line)'}"></div></div></div></div>`;}).join('')}
+  </div>`;
+}
+
+function ceoSuggest(){
+  const m=document.getElementById('ceoMode').value;let entries=[];
+  DEPARTMENTS.forEach(d=>{let idx=m==='monthly'?[+document.getElementById('ceoMonth').value]:m==='quarterly'?FISCAL_QUARTERS[document.getElementById('ceoQuarter').value]:FISCAL_MONTHS.map((_,i)=>i);
+    idx.forEach(i=>{const meta=getMeta(d.key,i);
+      if(meta&&meta.summary){const sm=meta.summary;
+        // only include if any field filled
+        if(sm.ach||sm.dev||sm.root||sm.risk||sm.sup)
+          entries.push({dept:d,month:FISCAL_MONTHS[i],sc:meta.score,sm:sm,by:meta.by,at:meta.savedAt});}});});
+  entries.sort((a,b)=>new Date(b.at)-new Date(a.at));
+  document.getElementById('ceoContent').innerHTML=
+    '<div class="pstrip"><div><div class="lbl">Monthly Department Summaries from HODs</div><div class="big">'+ceoPeriodLabel()+'</div></div></div>'+
+    '<div class="card"><div class="cb">'+(entries.length?entries.map(function(e){var b=statusBand(e.sc);
+      var rows=[['Key Achievement',e.sm.ach],['Major Deviation / Shortfall',e.sm.dev],['Root Cause',e.sm.root],['Risk for Next Month',e.sm.risk],['Support Needed',e.sm.sup]];
+      return '<div class="sugg-item"><div class="sugg-head"><span class="sugg-dept">'+e.dept.icon+' '+e.dept.name+' <span style="color:var(--mist);font-weight:400">\u00b7 '+e.month+'</span></span><span class="pill p-'+b.cls+'">'+b.emoji+' '+e.sc+'</span></div>'+
+        '<div class="smbox" style="background:#faf8f3;padding:10px 14px;border-radius:8px;border-left:3px solid var(--gold)">'+
+        rows.map(function(r){return '<div class="smline"><span class="smq">'+r[0]+'</span><span class="smv">'+(r[1]?esc(r[1]):'\u2014')+'</span></div>';}).join('')+'</div>'+
+        '<div style="font-size:11px;color:var(--mist);margin-top:6px">\u2014 '+esc(e.by)+', '+new Date(e.at).toLocaleDateString('en-IN',{day:'numeric',month:'short'})+'</div></div>';
+    }).join(''):'<div class="empty">No department summaries submitted for this period yet.</div>')+'</div></div>';
+}
+function ceoTrend(){
+  // company monthly averages
+  const avgs=FISCAL_MONTHS.map((_,i)=>{const subs=DEPARTMENTS.filter(d=>getMeta(d.key,i));return subs.length?parseFloat((subs.reduce((a,d)=>a+deptScore(d.key,getData(d.key,i),i),0)/subs.length).toFixed(1)):0;});
+  // each department yearly avg
+  function cell(v){if(v===null)return '<td style="color:var(--line)">\u2014</td>';const b=statusBand(v);const col=b.cls==='green'?'var(--green)':b.cls==='amber'?'var(--amber)':'var(--red)';return '<td style="font-weight:600;color:'+col+'">'+v+'</td>';}
+  const deptRows=DEPARTMENTS.map(d=>{
+    const monthly=FISCAL_MONTHS.map((_,i)=>getMeta(d.key,i)?deptScore(d.key,getData(d.key,i),i):null);
+    const got=monthly.filter(x=>x!==null);
+    const yr=got.length?parseFloat((got.reduce((a,b)=>a+b,0)/got.length).toFixed(1)):null;
+    const b=yr!==null?statusBand(yr):null;
+    const yrcol=b?(b.cls==='green'?'var(--green)':b.cls==='amber'?'var(--amber)':'var(--red)'):'var(--mist)';
+    return '<tr class="dept-row" onclick="drill(\''+d.key+'\')"><td style="font-weight:500;white-space:nowrap">'+d.icon+' '+d.name+'</td>'+
+      monthly.map(cell).join('')+
+      '<td style="font-weight:700;font-family:Georgia,serif;color:'+yrcol+';border-left:2px solid var(--line)">'+(yr!==null?yr:'\u2014')+'</td></tr>';
+  }).join('');
+  // company overall row
+  const compGot=avgs.filter(x=>x>0);
+  const compYr=compGot.length?parseFloat((compGot.reduce((a,b)=>a+b,0)/compGot.length).toFixed(1)):0;
+  const cb=statusBand(compYr);const ccol=cb.cls==='green'?'var(--green)':cb.cls==='amber'?'var(--amber)':'var(--red)';
+  const compRow='<tr style="background:#faf8f3"><td style="font-weight:700;white-space:nowrap">\ud83c\udfe2 COMPANY OVERALL</td>'+
+    avgs.map(v=>cell(v>0?v:null)).join('')+
+    '<td style="font-weight:700;font-size:15px;font-family:Georgia,serif;color:'+ccol+';border-left:2px solid var(--line)">'+compYr+'</td></tr>';
+
+  document.getElementById('ceoContent').innerHTML=
+   '<div class="pstrip"><div><div class="lbl">Annual Department & Company Scenario</div><div class="big">'+CURRENT_FY+'</div></div>'+
+     '<div style="text-align:right"><div class="lbl">Company Yearly Avg</div><div style="font-size:20px;font-weight:700;color:'+ccol+';font-family:Georgia,serif">'+compYr+' /100</div></div></div>'+
+   '<div class="card"><div class="ch"><div class="ct">Company Average by Month</div></div><div class="cb">'+
+     '<div class="bars">'+avgs.map((v,i)=>{const b=statusBand(v);const col=v===0?'var(--line)':b.cls==='green'?'var(--green)':b.cls==='amber'?'var(--amber)':'var(--red)';return '<div class="barwrap"><div class="barval">'+(v||'')+'</div><div class="bar" style="height:'+v+'%;background:'+col+'"></div><div class="barlbl">'+FISCAL_MONTHS[i]+'</div></div>';}).join('')+'</div>'+
+   '</div></div>'+
+   '<div class="card" style="margin-top:20px"><div class="ch"><div class="ct">Every Department \u00d7 Every Month</div><span style="font-size:11px;color:var(--mist)">click a row to drill in \u2192</span></div>'+
+     '<div class="cb" style="padding:10px 14px;overflow-x:auto"><table style="min-width:760px"><thead><tr><th style="white-space:nowrap">Department</th>'+
+       FISCAL_MONTHS.map(m=>'<th>'+m+'</th>').join('')+'<th style="border-left:2px solid var(--line)">FY Avg</th></tr></thead>'+
+       '<tbody>'+deptRows+compRow+'</tbody></table></div></div>';
+}
+function drill(key){
+  const m=document.getElementById('ceoMode').value;const dObj=getDept(key);
+  let mi;if(m==='monthly')mi=+document.getElementById('ceoMonth').value;
+  else{const idx=m==='quarterly'?FISCAL_QUARTERS[document.getElementById('ceoQuarter').value]:FISCAL_MONTHS.map((_,i)=>i);mi=idx.find(i=>getMeta(key,i));}
+  const kmi=(mi!==undefined)?mi:11;
+  const kpis=kpisFor(key,kmi);
+  const data=mi!==undefined?getData(key,mi):{};const meta=mi!==undefined?getMeta(key,mi):null;
+  const total=deptScore(key,data,kmi);const b=statusBand(total);
+  document.getElementById('mTitle').textContent=dObj.icon+' '+dObj.name;
+  document.getElementById('mBody').innerHTML=
+    '<div style="display:flex;align-items:center;justify-content:space-between;background:var(--ink);border-radius:12px;padding:16px 20px;margin-bottom:8px;color:#fff">'+
+      '<div><div style="font-size:11px;opacity:.6;text-transform:uppercase;letter-spacing:1px">'+(meta?FISCAL_MONTHS[mi]+' \u00b7 entered by '+esc(meta.by):'No submission')+'</div>'+
+        '<div style="font-size:30px;color:var(--gold2);margin-top:3px;font-family:Georgia,serif">'+total+' <span style="font-size:14px;opacity:.6">/100</span></div></div>'+
+      '<span class="pill p-'+b.cls+'" style="font-size:13px">'+b.emoji+' '+b.txt+'</span></div>'+
+    '<div style="font-size:11px;color:var(--mist);margin:14px 0 6px;text-transform:uppercase;letter-spacing:1px">\ud83d\udd0d KPI Detail \u2014 verify HOD raw data</div>'+
+    kpis.map(function(k){
+      var rec=data[k.id]; var raw=(rec&&typeof rec==='object'&&rec.r)?rec.r:[];
+      var v=(rec&&typeof rec==='object'&&rec.v!==undefined)?rec.v:(typeof rec==='number'?rec:0);
+      var s=kpiScore(k,v); var st=kpiStatus(k,v);
+      var col=st.cls==='green'?'var(--green)':st.cls==='amber'?'var(--amber)':st.cls==='red'?'var(--red)':'var(--mist)';
+      var spec=inputsFor(key,kmi)[k.id]||{f:[[k.label,k.unit]]};
+      var rawHtml=spec.f.map(function(fld,fi){return '<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0"><span style="color:var(--mist)">'+esc(fld[0])+'</span><strong>'+(raw[fi]!==undefined?raw[fi]:'\u2014')+' '+fld[1]+'</strong></div>';}).join('');
+      return '<div class="dd-row" style="flex-direction:column;align-items:stretch;gap:8px">'+
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:14px">'+
+          '<div style="flex:1"><div class="dd-name">'+k.label+'</div><div class="dd-method">\ud83c\udfaf Target '+k.target+k.unit+' \u00b7 Wt '+k.weight+'%</div></div>'+
+          '<div class="dd-vals"><div class="dd-v"><div class="n" style="color:var(--ink)">'+v+'</div><div class="l">KPI Value</div></div>'+
+            '<div class="dd-v"><div class="n" style="color:'+col+'">'+s.toFixed(1)+'</div><div class="l">Score</div></div>'+
+            '<span class="pill p-'+(st.cls==='gray'?'gray':st.cls)+'" style="font-size:10px">'+st.txt+'</span></div></div>'+
+        '<div style="background:#faf8f3;border-radius:8px;padding:8px 12px">'+rawHtml+'</div>'+
+      '</div>';
+    }).join('')+
+    (function(){var sm=(meta&&meta.summary)?meta.summary:null;if(!sm)return '';
+      var rows=[['Key Achievement',sm.ach],['Major Deviation / Shortfall',sm.dev],['Root Cause',sm.root],['Risk for Next Month',sm.risk],['Support Needed from CEO',sm.sup]];
+      return '<div style="margin-top:16px"><div style="font-size:11px;color:var(--mist);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">\ud83d\udccb Monthly Department Summary</div><div class="smbox">'+
+        rows.map(function(r){return '<div class="smline"><span class="smq">'+r[0]+'</span><span class="smv">'+(r[1]?esc(r[1]):'\u2014')+'</span></div>';}).join('')+'</div></div>';})();
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal(){document.getElementById('modal').classList.remove('show');}
+
+/* =================================================================
+   CEO — AUDIT REPORTS
+   ================================================================= */
+function ceoAudit(){
+  let rows=[];
+  DEPARTMENTS.forEach(d=>{
+    for(let i=0;i<12;i++){const a=getAudit(d.key,i);if(a)rows.push({d,mi:i,a});}
+  });
+  rows.sort((x,y)=>new Date(y.a.at)-new Date(x.a.at));
+  const C=document.getElementById('ceoContent');
+  if(!rows.length){C.innerHTML='<div class="card"><div class="cb"><div class="empty">No audits have been performed yet. The Auditor login can run monthly audits.</div></div></div>';return;}
+  let html='<div class="pstrip"><div><div class="lbl">Audit Findings across all departments</div><div class="big">'+CURRENT_FY+'</div></div></div>';
+  html+='<div class="card"><div class="cb" style="padding:10px 14px;overflow-x:auto"><table><thead><tr><th>Department</th><th>Month</th><th>Result</th><th>Pass</th><th>Fail</th><th>Query</th><th>Auditor</th><th></th></tr></thead><tbody>';
+  rows.forEach(r=>{
+    const marks=r.a.marks||{};const vals=Object.values(marks);
+    const pass=vals.filter(m=>m.verdict==='Pass').length;
+    const fail=vals.filter(m=>m.verdict==='Fail').length;
+    const query=vals.filter(m=>m.verdict==='Query').length;
+    const result=r.a.locked?(fail>0?'<span class="pill p-red">🔴 FAIL</span>':query>0?'<span class="pill p-amber">🟡 QUERY</span>':'<span class="pill p-green">🟢 PASS</span>'):'<span class="pill p-gray">In review</span>';
+    html+='<tr class="dept-row" onclick="drillAudit(\''+r.d.key+'\','+r.mi+')"><td style="font-weight:500">'+r.d.icon+' '+r.d.name+'</td><td>'+FISCAL_MONTHS[r.mi]+'</td><td>'+result+'</td>'+
+      '<td style="color:var(--green);font-weight:700">'+pass+'</td><td style="color:var(--red);font-weight:700">'+fail+'</td><td style="color:var(--amber);font-weight:700">'+query+'</td>'+
+      '<td style="color:var(--mist);font-size:12px">'+esc(r.a.by||'Auditor')+'</td><td style="color:var(--gold);font-size:12px">view →</td></tr>';
+  });
+  html+='</tbody></table></div></div>';
+  C.innerHTML=html;
+}
+function drillAudit(key,mi){
+  const dObj=getDept(key);const a=getAudit(key,mi);const data=getData(key,mi);const kpis=kpisFor(key,mi);
+  document.getElementById('mTitle').textContent='🔎 '+dObj.icon+' '+dObj.name+' — '+FISCAL_MONTHS[mi]+' Audit';
+  let html='<div style="margin-bottom:10px">'+(a.locked?'<span class="pill p-green">🔒 AUDIT LOCKED (final)</span>':'<span class="pill p-amber">In review</span>')+' <span style="color:var(--mist);font-size:12px;margin-left:8px">by '+esc(a.by||'Auditor')+' · '+new Date(a.at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'2-digit'})+'</span></div>';
+  html+='<table class="gtable"><thead><tr><th>KPI</th><th>Entered</th><th>Verdict</th><th>Query / Note</th></tr></thead><tbody>';
+  html+=kpis.map(function(k){var r=(a.marks||{})[k.id]||{};var rec=data[k.id];var v=(rec&&typeof rec==='object')?rec.v:(rec||0);
+    var vd=r.verdict||'—';var cls=vd==='Pass'?'ks-green':vd==='Fail'?'ks-red':vd==='Query'?'ks-amber':'ks-gray';
+    var em=vd==='Pass'?'✅':vd==='Fail'?'❌':vd==='Query'?'❓':'—';
+    return '<tr><td class="gk">'+k.label+'</td><td style="font-weight:600">'+v+k.unit+'</td><td><span class="kstatus '+cls+'">'+em+' '+vd+'</span></td><td>'+(r.note?esc(r.note):'<span style="color:var(--mist)">—</span>')+'</td></tr>';
+  }).join('')+'</tbody></table>';
+  if(a.overall){html+='<div style="margin-top:14px"><div style="font-size:11px;color:var(--mist);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px">Overall Auditor Remark</div><div class="sugg-txt">'+esc(a.overall)+'</div></div>';}
+  document.getElementById('mBody').innerHTML=html;
+  document.getElementById('modal').classList.add('show');
+}
+
+/* =================================================================
+   CEO — TRANSACTION LOG (company-wide)
+   ================================================================= */
+function ceoTxLog(){
+  const logs=getLog();const C=document.getElementById('ceoContent');
+  let html='<div class="pstrip"><div><div class="lbl">Company Transaction Log — every entry, edit & audit action</div><div class="big">'+CURRENT_FY+'</div></div></div>';
+  if(!logs.length){C.innerHTML=html+'<div class="card"><div class="cb"><div class="empty">No transactions recorded yet.</div></div></div>';return;}
+  html+='<div class="card"><div class="cb" style="padding:10px 14px;overflow-x:auto"><table><thead><tr><th>Date & Time</th><th>Department</th><th>Month</th><th>Action</th><th>Detail</th><th>By</th></tr></thead><tbody>';
+  html+=logs.slice(0,200).map(function(l){var d=getDept(l.dept);var actcol=l.action.indexOf('EDIT')>=0?'var(--amber)':l.action.indexOf('AUDIT')>=0?'var(--teal)':'var(--green)';
+    return '<tr><td style="white-space:nowrap;color:var(--mist);font-size:12px">'+new Date(l.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</td>'+
+    '<td style="font-weight:500">'+(d?d.icon+' '+d.name:l.dept)+'</td><td>'+(l.month||'—')+'</td>'+
+    '<td style="font-weight:600;color:'+actcol+'">'+esc(l.action)+'</td><td>'+esc(l.detail||'')+'</td><td style="color:var(--mist)">'+esc(l.by||'')+'</td></tr>';
+  }).join('')+'</tbody></table></div></div>';
+  C.innerHTML=html;
+}
+
+/* =================================================================
+   CEO/DIRECTOR — ADMIN PANEL (appoint department access)
+   ================================================================= */
+function ceoAdmin(){
+  const u=session();const C=document.getElementById('ceoContent');
+  if(u.role!=='ceo'&&u.role!=='director'){C.innerHTML='<div class="card"><div class="cb"><div class="empty">Access restricted to CEO and Director.</div></div></div>';return;}
+  let html='<div class="pstrip"><div><div class="lbl">Admin Panel</div><div class="big">Appoint Department Access</div></div></div>';
+  // Add/Update form
+  html+='<div class="card" style="margin-bottom:20px"><div class="ch"><div class="ct">➕ Create / Update Department Login</div></div><div class="cb">'+
+    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">'+
+    '<div><label style="font-size:11px;color:var(--ink)">Department</label><select id="adm_dept" style="width:100%;margin-top:5px">'+DEPARTMENTS.map(d=>'<option value="'+d.key+'">'+d.icon+' '+d.name+'</option>').join('')+'</select></div>'+
+    '<div><label style="font-size:11px;color:var(--ink)">Login Email / ID</label><input type="text" id="adm_email" placeholder="website.lead@cassidycosmetic.com" style="width:100%;margin-top:5px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;font-family:inherit"/></div>'+
+    '<div><label style="font-size:11px;color:var(--ink)">Display Name</label><input type="text" id="adm_name" placeholder="Manager name" style="width:100%;margin-top:5px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;font-family:inherit"/></div>'+
+    '<div><label style="font-size:11px;color:var(--ink)">Set Password</label><input type="text" id="adm_pass" placeholder="set a password" style="width:100%;margin-top:5px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;font-family:inherit"/></div>'+
+    '</div>'+
+    '<div style="margin-top:16px;display:flex;gap:10px;align-items:center">'+
+      '<button class="bsave" onclick="adminAddUser()">💾 Grant / Update Access</button>'+
+      '<button class="bout" style="background:#eef1f0;color:var(--mist);border:1px solid var(--line)" onclick="adminClearForm()">Clear</button>'+
+    '</div>'+
+    '<div id="adm_msg" style="display:none;margin-top:12px;padding:10px 14px;border-radius:8px;font-size:13px"></div>'+
+    '</div></div>';
+  // Existing appointed users
+  html+='<div class="card"><div class="ch"><div class="ct">Appointed Department Logins</div></div><div class="cb" style="padding:10px 14px;overflow-x:auto" id="adm_list"></div></div>';
+  C.innerHTML=html;
+  adminRenderList();
+}
+function adminRenderList(){
+  const dyn=getDynUsers();const box=document.getElementById('adm_list');if(!box)return;
+  if(!dyn.length){box.innerHTML='<div class="empty">No department logins appointed yet. Default HOD logins still work.</div>';return;}
+  let html='<table><thead><tr><th>Department</th><th>Login Email / ID</th><th>Name</th><th>Password</th><th></th></tr></thead><tbody>';
+  dyn.forEach((x,i)=>{const d=getDept(x.dept);
+    html+='<tr><td style="font-weight:500">'+(d?d.icon+' '+d.name:x.dept)+'</td><td>'+esc(x.email||x.id)+'</td><td>'+esc(x.name)+'</td>'+
+      '<td style="font-family:monospace">'+esc(x.pass)+'</td>'+
+      '<td style="white-space:nowrap"><button onclick="adminEditUser('+i+')" style="background:rgba(212,168,67,.18);color:#7a5b00;border:none;padding:6px 12px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;margin-right:6px">Edit</button>'+
+      '<button onclick="adminRemoveUser('+i+')" style="background:#fbe9e5;color:var(--red);border:none;padding:6px 12px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">Revoke</button></td></tr>';
+  });
+  html+='</tbody></table>';
+  box.innerHTML=html;
+}
+function adminMsg(t,ok){const e=document.getElementById('adm_msg');if(!e)return;e.textContent=t;e.style.display='block';e.style.background=ok?'#e7f5ee':'#fbe9e5';e.style.color=ok?'var(--green)':'var(--red)';}
+function adminClearForm(){
+  document.getElementById('adm_email').value='';
+  document.getElementById('adm_name').value='';
+  document.getElementById('adm_pass').value='';
+  const m=document.getElementById('adm_msg');if(m)m.style.display='none';
+}
+function adminEditUser(i){
+  const x=getDynUsers()[i];if(!x)return;
+  document.getElementById('adm_dept').value=x.dept;
+  document.getElementById('adm_email').value=x.email||x.id;
+  document.getElementById('adm_name').value=x.name||'';
+  document.getElementById('adm_pass').value=x.pass||'';
+  adminMsg('✏️ Editing '+(x.email||x.id)+'. Change the password or details, then click Grant / Update Access.',true);
+  document.getElementById('adm_email').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function adminAddUser(){
+  const dept=document.getElementById('adm_dept').value;
+  const email=document.getElementById('adm_email').value.trim();
+  const name=document.getElementById('adm_name').value.trim()||((getDept(dept)||{}).name+' Manager');
+  const pass=document.getElementById('adm_pass').value.trim();
+  if(!email||!pass){adminMsg('⚠️ Enter both a login email/ID and a password.',false);return;}
+  const id=email.toLowerCase();
+  // Clash only against BUILT-IN logins (USERS), never against the dynamic list (those are updatable)
+  if(USERS.find(x=>x.id===id||(x.email&&x.email.toLowerCase()===id))){
+    adminMsg('⚠️ That ID/email matches a built-in login (e.g. ceo, hr, auditor). Use a different email.',false);return;
+  }
+  const existed=getDynUsers().some(x=>(x.email||x.id).toLowerCase()===id);
+  let list=getDynUsers().filter(x=>(x.email||x.id).toLowerCase()!==id);
+  list.push({id:id,email:email,pass:pass,name:name,role:'hod',dept:dept});
+  saveDynUsers(list);
+  addLog({dept:dept,month:'—',by:session().name,action:existed?'ACCESS UPDATED':'ACCESS GRANTED',detail:(existed?'Login updated for ':'Login created for ')+email});
+  adminMsg('✅ '+(existed?'Updated. ':'Access granted. ')+email+' can log in for '+(getDept(dept)||{}).name+' with password: '+pass,true);
+  adminClearFormKeepMsg();
+  adminRenderList();
+}
+function adminClearFormKeepMsg(){
+  document.getElementById('adm_email').value='';
+  document.getElementById('adm_name').value='';
+  document.getElementById('adm_pass').value='';
+}
+function adminRemoveUser(i){
+  let list=getDynUsers();const x=list[i];if(!x)return;
+  list.splice(i,1);saveDynUsers(list);
+  addLog({dept:x.dept,month:'—',by:session().name,action:'ACCESS REVOKED',detail:'Login removed: '+(x.email||x.id)});
+  adminRenderList();
+}
+
+/* =================================================================
+   AUDITOR VIEW
+   ================================================================= */
+function audInit(){
+  clearDirty();
+  document.getElementById('audUname').textContent=session().name;
+  const ds=document.getElementById('audDept');ds.innerHTML='';
+  DEPARTMENTS.forEach(d=>{const o=document.createElement('option');o.value=d.key;o.textContent=d.icon+' '+d.name;ds.appendChild(o);});
+  const msa=document.getElementById('audMonth');msa.innerHTML='';
+  FISCAL_MONTHS.forEach((m,i)=>{const o=document.createElement('option');o.value=i;o.textContent=m;msa.appendChild(o);});
+  let last=0;for(let i=0;i<12;i++)if(DEPARTMENTS.some(d=>getMeta(d.key,i)))last=i;msa.value=last;
+  audLoad();
+}
+function audLoad(){
+  const dept=document.getElementById('audDept').value;const mi=+document.getElementById('audMonth').value;
+  const kpis=kpisFor(dept,mi);const data=getData(dept,mi);const meta=getMeta(dept,mi);
+  const a=getAudit(dept,mi)||{marks:{},overall:'',locked:false};
+  const tag=document.getElementById('audTag');
+  if(!meta){tag.className='submit-tag tag-no';tag.textContent='○ Dept has not submitted';}
+  else if(a.locked){tag.className='submit-tag tag-yes';tag.textContent='🔒 Audit locked';}
+  else{tag.className='submit-tag tag-no';tag.textContent='⏳ Awaiting audit';}
+  const dObj=getDept(dept);
+  let html='';
+  if(!meta){
+    html='<div class="card"><div class="cb"><div class="empty">'+dObj.icon+' '+dObj.name+' has not submitted data for '+FISCAL_MONTHS[mi]+'. Nothing to audit yet.</div></div></div>';
+    // still allow OTP issue for letting them correct
+    html+=audOtpPanel(dept,mi);
+    document.getElementById('audBody').innerHTML=html;return;
+  }
+  const score=deptScore(dept,data,mi);const b=statusBand(score);
+  html+='<div class="hero" style="margin-bottom:18px"><div class="hero-info"><div class="lbl">'+dObj.icon+' '+dObj.name+' · '+FISCAL_MONTHS[mi]+'</div>'+
+    '<div class="st">Department Score: '+score+' / 100</div><div class="sub">Submitted by '+esc(meta.by)+' · '+new Date(meta.savedAt).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'2-digit'})+(meta.edited?' · (edited)':'')+'</div>'+
+    '<div class="statuspill sp-'+b.cls+'">'+b.emoji+' '+b.txt+'</div></div></div>';
+  // KPI audit rows
+  html+='<div class="hcard" style="margin-bottom:18px"><div class="hch">🔎 Mark each KPI — verify raw data, set verdict & note</div><div style="padding:6px"><table class="gtable"><thead><tr><th>KPI / Raw Inputs</th><th>KPI Value</th><th>Verdict</th><th>Query / Note to Dept</th></tr></thead><tbody>';
+  kpis.forEach(function(k){
+    var rec=data[k.id];var v=(rec&&typeof rec==='object')?rec.v:(rec||0);var raw=(rec&&rec.r)?rec.r:[];
+    var spec=inputsFor(dept,mi)[k.id]||{f:[[k.label,k.unit]]};
+    var rawHtml=spec.f.map(function(fld,fi){return '<div style="font-size:11px;color:var(--mist)">'+esc(fld[0])+': <strong style="color:var(--ink)">'+(raw[fi]!==undefined?raw[fi]:'—')+'</strong></div>';}).join('');
+    var cur=(a.marks||{})[k.id]||{};
+    var disabled=a.locked?'disabled':'';
+    html+='<tr><td><div class="gk">'+k.label+'</div>'+rawHtml+'</td><td style="font-weight:700;font-family:Georgia,serif">'+v+k.unit+'</td>'+
+      '<td><select id="av_'+k.id+'" '+disabled+' style="padding:7px 9px;border:1.5px solid var(--line);border-radius:7px;font-family:inherit">'+
+        ['—','Pass','Fail','Query'].map(o=>'<option '+(cur.verdict===o?'selected':(o==='—'&&!cur.verdict?'selected':''))+'>'+o+'</option>').join('')+'</select></td>'+
+      '<td><input type="text" id="an_'+k.id+'" '+disabled+' value="'+(cur.note?esc(cur.note).replace(/"/g,'&quot;'):'')+'" placeholder="optional note / query" style="width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:7px;font-family:inherit"/></td></tr>';
+  });
+  html+='</tbody></table></div></div>';
+  // overall remark + actions
+  html+='<div class="sugg"><h3>📝 Overall Auditor Remark</h3><textarea id="aud_overall" '+(a.locked?'disabled':'')+' placeholder="Summary of this department audit...">'+(a.overall?esc(a.overall):'')+'</textarea></div>';
+  if(a.locked){
+    html+='<div class="savebar"><div><div class="t">🔒 This month is audit-locked.</div><div class="s">The findings above are final and visible to the CEO and the department.</div></div></div>';
+  }else{
+    html+='<div class="savebar"><div><div class="t">Save your audit findings</div><div class="s">"Save" keeps it editable. "Lock" finalises the audit & reports to CEO.</div></div>'+
+      '<div style="display:flex;gap:10px"><button class="bout" style="background:rgba(212,168,67,.15);color:var(--gold);border:1px solid rgba(212,168,67,.4)" onclick="audSave(false)">💾 Save Draft</button>'+
+      '<button class="bsave" onclick="audSave(true)">🔒 Save & Lock</button></div></div>';
+  }
+  html+='<div class="saved" id="audSaved">✅ Audit saved & reported to CEO.</div>';
+  html+=audOtpPanel(dept,mi);
+  document.getElementById('audBody').innerHTML=html;
+}
+function audOtpPanel(dept,mi){
+  const existing=getOtps().filter(o=>o.dept===dept&&o.mi===mi&&!o.used)[0];
+  const dObj=getDept(dept);
+  return '<div class="hcard" style="margin-top:18px"><div class="hch">🔐 Issue OTP — allow '+dObj.name+' to correct '+FISCAL_MONTHS[mi]+' data</div>'+
+    '<div style="padding:16px 20px">'+
+    '<p style="font-size:13px;color:var(--mist);margin-bottom:12px">Past/submitted data is locked. Generate a one-time code and share it with the HOD so they can make a correction. The code works once.</p>'+
+    (existing?'<div style="background:#fff7e6;border:1px solid #f0d68a;border-radius:10px;padding:14px 18px;margin-bottom:12px">Active code for '+dObj.name+' · '+FISCAL_MONTHS[mi]+': <span style="font-size:24px;font-weight:700;letter-spacing:4px;font-family:Georgia,serif;color:#7a5b00">'+existing.code+'</span></div>':'')+
+    '<button class="bsave" onclick="audIssueOtp(\''+dept+'\','+mi+')">🔑 Generate OTP</button>'+
+    '<div id="aud_otp_out" style="display:none;margin-top:14px"></div>'+
+    '</div></div>';
+}
+function audIssueOtp(dept,mi){
+  const code=issueOtp(dept,mi,session().name);
+  addLog({dept:dept,month:FISCAL_MONTHS[mi],by:session().name,action:'OTP ISSUED',detail:'Edit-unlock code issued by Auditor'});
+  const out=document.getElementById('aud_otp_out');out.style.display='block';
+  out.innerHTML='<div style="background:#e7f5ee;border:1px solid #aedcc4;border-radius:10px;padding:16px 20px"><div style="font-size:12px;color:var(--green);text-transform:uppercase;letter-spacing:1px">Share this code with '+(getDept(dept)||{}).name+'</div><div style="font-size:32px;font-weight:700;letter-spacing:6px;font-family:Georgia,serif;color:var(--ink);margin-top:6px">'+code+'</div></div>';
+}
+function audSave(lock){
+  const dept=document.getElementById('audDept').value;const mi=+document.getElementById('audMonth').value;
+  const kpis=kpisFor(dept,mi);const marks={};
+  let pass=0,fail=0,query=0;
+  kpis.forEach(function(k){var vd=document.getElementById('av_'+k.id).value;var note=document.getElementById('an_'+k.id).value.trim();
+    marks[k.id]={verdict:vd,note:note};
+    if(vd==='Pass')pass++;else if(vd==='Fail')fail++;else if(vd==='Query')query++;});
+  const overall=document.getElementById('aud_overall').value.trim();
+  saveAudit(dept,mi,{marks:marks,overall:overall,locked:lock,by:session().name,at:new Date().toISOString()});
+  const verdict=fail>0?'FAIL':query>0?'QUERY':'PASS';
+  addLog({dept:dept,month:FISCAL_MONTHS[mi],by:session().name,
+    action:lock?'AUDIT LOCKED':'AUDIT SAVED',
+    detail:'Result '+verdict+' — Pass '+pass+', Fail '+fail+', Query '+query});
+  const m=document.getElementById('audSaved');if(m){m.classList.add('show');setTimeout(()=>m.classList.remove('show'),4000);}
+  clearDirty();
+  audLoad();
+}
+
+/* =================================================================
+   CEO/DIRECTOR — KPI EDITOR (month-versioned, full control)
+   Edits: title, target, weight, unit, source, calc method, formula,
+   calculation parameters (raw input fields). Add/delete KPIs,
+   add/rename departments. Changes apply FROM a chosen month onward;
+   past months keep their old KPI definitions and scores.
+   ================================================================= */
+let KE_DEPT=null, KE_FROM=null, KE_SNAP=null;
+const FX_TYPES=[
+  ['ratio','(A \u00f7 B) \u00d7 100  \u2014 % of two fields'],
+  ['divide','A \u00f7 B  \u2014 simple division'],
+  ['divide1','A \u00f7 B  (1 decimal)'],
+  ['direct','A  \u2014 direct value (1 field)'],
+  ['growth','((A \u2212 B) \u00f7 B) \u00d7 100  \u2014 growth %'],
+  ['costsave','((A \u2212 B) \u00f7 A) \u00d7 100  \u2014 saving %'],
+  ['cashacc','(1 \u2212 |A\u2212B| \u00f7 B) \u00d7 100, cap 100  \u2014 accuracy %'],
+  ['npo','(A \u2212 B \u2212 C \u2212 D) \u00f7 E  \u2014 net profit per order']
+];
+function keLoadSnap(){
+  // working copy = the config in force at the chosen "apply from" month
+  const c=cfgFor(KE_FROM);
+  KE_SNAP={
+    DEPARTMENTS:JSON.parse(JSON.stringify(c.DEPARTMENTS||DEFAULT_CONFIG.DEPARTMENTS)),
+    DEPT_KPIS:JSON.parse(JSON.stringify(c.DEPT_KPIS||DEFAULT_CONFIG.DEPT_KPIS)),
+    KPI_INPUTS:JSON.parse(JSON.stringify(c.KPI_INPUTS||DEFAULT_CONFIG.KPI_INPUTS)),
+    KPI_GUIDE:JSON.parse(JSON.stringify(c.KPI_GUIDE||DEFAULT_CONFIG.KPI_GUIDE))
+  };
+}
+function ceoKpiEdit(){
+  const u=session();const C=document.getElementById('ceoContent');
+  if(u.role!=='ceo'&&u.role!=='director'){C.innerHTML='<div class="card"><div class="cb"><div class="empty">Access restricted to CEO and Director.</div></div></div>';return;}
+  if(KE_FROM===null){let last=0;for(let i=0;i<12;i++)if(DEPARTMENTS.some(d=>getMeta(d.key,i)))last=i;KE_FROM=last;}
+  if(!KE_SNAP)keLoadSnap();
+  if(!KE_DEPT||!KE_SNAP.DEPARTMENTS.find(d=>d.key===KE_DEPT))KE_DEPT=KE_SNAP.DEPARTMENTS[0].key;
+  const dObj=KE_SNAP.DEPARTMENTS.find(d=>d.key===KE_DEPT)||{};
+  const kpis=KE_SNAP.DEPT_KPIS[KE_DEPT]||[];
+  const versions=getCfgs();
+
+  let html='<div class="pstrip"><div><div class="lbl">KPI Editor \u2014 full matrix control</div><div class="big">Edit KPI / Source / Weight / Calculation</div></div>'+
+    '<button class="bout" style="background:rgba(212,168,67,.15);color:#7a5b00;border:1px solid rgba(212,168,67,.4)" onclick="keResetAll()">\u21ba Reset ALL to Default</button></div>';
+
+  // Effective-from + dept controls
+  html+='<div class="card" style="margin-bottom:18px"><div class="cb">'+
+    '<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end">'+
+    '<div><label style="font-size:11px;color:var(--ink);font-weight:700">\ud83d\udcc5 APPLY CHANGES FROM MONTH</label><br>'+
+      '<select id="ke_from" onchange="keChangeFrom()" style="margin-top:5px;border:2px solid var(--gold);font-weight:700">'+
+      FISCAL_MONTHS.map((m,i)=>'<option value="'+i+'" '+(i===KE_FROM?'selected':'')+'>'+m+' onward</option>').join('')+'</select>'+
+      '<div style="font-size:10px;color:var(--mist);margin-top:3px;max-width:210px">Months before this keep the old KPI setup &amp; scores.</div></div>'+
+    '<div style="width:1px;height:44px;background:var(--line)"></div>'+
+    '<div><label style="font-size:11px;color:var(--ink)">Department</label><br><select id="ke_dept" onchange="keSwitch()" style="margin-top:5px">'+
+      KE_SNAP.DEPARTMENTS.map(d=>'<option value="'+d.key+'" '+(d.key===KE_DEPT?'selected':'')+'>'+d.icon+' '+d.name+'</option>').join('')+'</select></div>'+
+    '<div><label style="font-size:11px;color:var(--ink)">Rename dept</label><br><input id="ke_deptname" value="'+esc(dObj.name||'')+'" style="margin-top:5px;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;font-family:inherit"/></div>'+
+    '<div><label style="font-size:11px;color:var(--ink)">Icon</label><br><input id="ke_depticon" value="'+esc(dObj.icon||'')+'" style="margin-top:5px;width:60px;text-align:center;padding:9px;border:1.5px solid var(--line);border-radius:8px;font-family:inherit"/></div>'+
+    '<div><label style="font-size:11px;color:var(--ink)">New department</label><br><input id="ke_newdept" placeholder="New dept name" style="margin-top:5px;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;font-family:inherit"/></div>'+
+    '<button class="bout" style="background:#eef1f0;color:var(--mist);border:1px solid var(--line)" onclick="keAddDept()">+ Add Dept</button>'+
+    '</div></div></div>';
+
+  // KPI cards (each fully editable incl. calculation parameters)
+  const wt=kpis.reduce((a,k)=>a+(+k.weight||0),0);
+  html+='<div class="card"><div class="ch"><div class="ct">KPIs \u2014 '+esc(dObj.name||'')+' <span style="font-size:12px;color:var(--mist)">(effective '+FISCAL_MONTHS[KE_FROM]+' onward)</span></div>'+
+    '<span style="font-size:12px;color:var(--mist)">Weight total must = 100 \u00b7 current: <strong id="ke_wtotal" style="color:'+(wt===100?'var(--green)':'var(--red)')+'">'+wt+'</strong></span></div>'+
+    '<div class="cb" id="ke_kpilist">';
+  kpis.forEach(function(k,i){
+    const g=(KE_SNAP.KPI_GUIDE[KE_DEPT]||{})[k.id]||{};
+    const spec=(KE_SNAP.KPI_INPUTS[KE_DEPT]||{})[k.id]||{f:[[k.label,k.unit||'%']],fx:'direct'};
+    html+='<div style="border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px;background:#fcfbf8">'+
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px">'+
+        fld('KPI Title','ke_l_'+i,k.label,'220px')+
+        fld('Target','ke_t_'+i,k.target,'80px','number')+
+        '<div><label style="font-size:10px;color:var(--mist)">Weight %</label><br><input type="number" id="ke_w_'+i+'" value="'+k.weight+'" oninput="keWtotal()" style="width:70px;padding:8px;border:1.5px solid var(--line);border-radius:7px;font-family:inherit"/></div>'+
+        fld('Unit','ke_u_'+i,k.unit||'','60px')+
+        '<div><label style="font-size:10px;color:var(--mist)">Lower=better</label><br><input type="checkbox" id="ke_lb_'+i+'" '+(k.lowerIsBetter?'checked':'')+' style="width:20px;height:20px;margin-top:8px"/></div>'+
+        '<button onclick="keDelKpi('+i+')" style="margin-left:auto;background:#fbe9e5;color:var(--red);border:none;padding:8px 14px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">\u2715 Delete KPI</button>'+
+      '</div>'+
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px">'+
+        fld('Data Source (where the number comes from)','ke_s_'+i,g.src||'','320px')+
+        fld('Calculation Method (shown to HOD)','ke_m_'+i,g.calc||k.method||'','320px')+
+      '</div>'+
+      '<div style="background:#fff;border:1px dashed var(--gold);border-radius:9px;padding:10px 12px">'+
+        '<div style="font-size:10px;font-weight:700;color:#7a5b00;letter-spacing:.8px;margin-bottom:7px">\u2699\ufe0f CALCULATION PARAMETERS (the raw fields the HOD fills)</div>'+
+        '<div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:8px">'+
+          '<div><label style="font-size:10px;color:var(--mist)">Formula</label><br><select id="kefx_'+i+'" style="margin-top:4px">'+
+            FX_TYPES.map(t=>'<option value="'+t[0]+'" '+(spec.fx===t[0]?'selected':'')+'>'+t[1]+'</option>').join('')+'</select></div>'+
+          '<button onclick="keAddField('+i+')" style="background:#eef1f0;color:var(--teal);border:1px solid var(--line);padding:8px 12px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">+ Parameter</button>'+
+        '</div>'+
+        '<div style="display:flex;flex-direction:column;gap:6px">'+
+        spec.f.map(function(fldv,fi){
+          return '<div style="display:flex;gap:8px;align-items:center">'+
+            '<span style="font-size:11px;font-weight:700;color:var(--mist);width:16px">'+String.fromCharCode(65+fi)+'</span>'+
+            '<input id="kef_'+i+'_'+fi+'_l" value="'+esc(fldv[0]).replace(/"/g,'&quot;')+'" placeholder="Field label" style="flex:1;min-width:200px;padding:7px 10px;border:1.5px solid var(--line);border-radius:7px;font-family:inherit;font-size:13px"/>'+
+            '<input id="kef_'+i+'_'+fi+'_u" value="'+esc(fldv[1]||'').replace(/"/g,'&quot;')+'" placeholder="unit" style="width:70px;padding:7px;border:1.5px solid var(--line);border-radius:7px;font-family:inherit;font-size:13px;text-align:center"/>'+
+            '<button onclick="keDelField('+i+','+fi+')" style="background:#fbe9e5;color:var(--red);border:none;width:28px;height:28px;border-radius:6px;cursor:pointer;font-family:inherit">\u2212</button>'+
+          '</div>';
+        }).join('')+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  });
+  html+='<div style="display:flex;gap:10px;margin-top:6px;flex-wrap:wrap">'+
+      '<button class="bout" style="background:#eef1f0;color:var(--mist);border:1px solid var(--line)" onclick="keAddKpi()">+ Add KPI</button>'+
+      '<button class="bsave" onclick="keSaveAll()">\ud83d\udcbe Save \u2014 Apply from '+FISCAL_MONTHS[KE_FROM]+' onward</button>'+
+    '</div>'+
+    '<div id="ke_msg" style="display:none;margin-top:12px;padding:10px 14px;border-radius:8px;font-size:13px"></div>'+
+  '</div></div>';
+
+  // Version history
+  html+='<div class="card" style="margin-top:18px"><div class="ch"><div class="ct">\ud83d\uddc2\ufe0f KPI Setup Versions</div></div><div class="cb" style="padding:10px 16px">'+
+    (versions.length? '<table class="gtable"><thead><tr><th>Effective From</th><th>Saved</th><th>By</th><th></th></tr></thead><tbody>'+
+      versions.map(v=>'<tr><td style="font-weight:700">'+FISCAL_MONTHS[v.fromMi]+' onward</td>'+
+        '<td style="color:var(--mist);font-size:12px">'+new Date(v.savedAt).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</td>'+
+        '<td style="color:var(--mist);font-size:12px">'+esc(v.by||'')+'</td>'+
+        '<td><button onclick="keDelVersion('+v.fromMi+')" style="background:#fbe9e5;color:var(--red);border:none;padding:5px 11px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">Delete</button></td></tr>').join('')+
+      '</tbody></table>'
+    :'<div class="empty">No custom versions yet \u2014 the built-in default setup applies to all months.</div>')+
+  '</div></div>';
+
+  C.innerHTML=html;
+  function fld(lbl,id,val,w,type){return '<div><label style="font-size:10px;color:var(--mist)">'+lbl+'</label><br><input '+(type?'type="'+type+'" step="any"':'')+' id="'+id+'" value="'+esc(String(val===undefined?'':val)).replace(/"/g,'&quot;')+'" style="width:'+w+';padding:8px 10px;border:1.5px solid var(--line);border-radius:7px;font-family:inherit;font-size:13px;margin-top:4px"/></div>';}
+}
+/* read every DOM field back into KE_SNAP (so add/remove never loses typing) */
+function keHarvest(){
+  const kpis=KE_SNAP.DEPT_KPIS[KE_DEPT]||[];
+  if(!KE_SNAP.KPI_INPUTS[KE_DEPT])KE_SNAP.KPI_INPUTS[KE_DEPT]={};
+  if(!KE_SNAP.KPI_GUIDE[KE_DEPT])KE_SNAP.KPI_GUIDE[KE_DEPT]={};
+  kpis.forEach(function(k,i){
+    const g=id=>document.getElementById(id);
+    if(!g('ke_l_'+i))return;
+    k.label=g('ke_l_'+i).value.trim()||k.label;
+    k.target=parseFloat(g('ke_t_'+i).value)||0;
+    k.weight=parseFloat(g('ke_w_'+i).value)||0;
+    k.unit=g('ke_u_'+i).value.trim();
+    k.lowerIsBetter=g('ke_lb_'+i).checked;
+    const src=g('ke_s_'+i).value.trim(), calc=g('ke_m_'+i).value.trim();
+    k.method=calc;
+    KE_SNAP.KPI_GUIDE[KE_DEPT][k.id]={src:src,calc:calc,rem:k.lowerIsBetter?'\u2193 Lower = Better':'\u2191 Higher = Better'};
+    const spec=KE_SNAP.KPI_INPUTS[KE_DEPT][k.id]||{f:[[k.label,k.unit||'%']],fx:'direct'};
+    spec.fx=g('kefx_'+i)?g('kefx_'+i).value:spec.fx;
+    spec.f=spec.f.map(function(fldv,fi){
+      const le=g('kef_'+i+'_'+fi+'_l'),ue=g('kef_'+i+'_'+fi+'_u');
+      return [le?le.value.trim()||fldv[0]:fldv[0], ue?ue.value.trim():fldv[1]];
+    });
+    KE_SNAP.KPI_INPUTS[KE_DEPT][k.id]=spec;
+  });
+  const dn=document.getElementById('ke_deptname'),di=document.getElementById('ke_depticon');
+  const dObj=KE_SNAP.DEPARTMENTS.find(d=>d.key===KE_DEPT);
+  if(dObj&&dn){dObj.name=dn.value.trim()||dObj.name;dObj.icon=(di&&di.value.trim())||dObj.icon;}
+}
+function keMsg(t,ok){const e=document.getElementById('ke_msg');if(!e)return;e.style.display='block';e.textContent=t;e.style.background=ok?'#e7f5ee':'#fbe9e5';e.style.color=ok?'var(--green)':'var(--red)';}
+function keChangeFrom(){KE_FROM=+document.getElementById('ke_from').value;KE_SNAP=null;clearDirty();ceoKpiEdit();}
+function keSwitch(){keHarvest();KE_DEPT=document.getElementById('ke_dept').value;clearDirty();ceoKpiEdit();}
+function keWtotal(){const kpis=KE_SNAP.DEPT_KPIS[KE_DEPT]||[];let t=0;kpis.forEach((k,i)=>{const el=document.getElementById('ke_w_'+i);if(el)t+=(+el.value||0);});const o=document.getElementById('ke_wtotal');if(o){o.textContent=t;o.style.color=t===100?'var(--green)':'var(--red)';}}
+function keAddField(i){keHarvest();const k=(KE_SNAP.DEPT_KPIS[KE_DEPT]||[])[i];if(!k)return;
+  const spec=KE_SNAP.KPI_INPUTS[KE_DEPT][k.id];spec.f.push(['New field','no']);ceoKpiEdit();}
+function keDelField(i,fi){keHarvest();const k=(KE_SNAP.DEPT_KPIS[KE_DEPT]||[])[i];if(!k)return;
+  const spec=KE_SNAP.KPI_INPUTS[KE_DEPT][k.id];
+  if(spec.f.length<=1){keMsg('A KPI needs at least one parameter field.',false);return;}
+  spec.f.splice(fi,1);ceoKpiEdit();}
+function keAddKpi(){keHarvest();
+  const newid=KE_DEPT.toLowerCase()+'_'+Date.now().toString().slice(-5);
+  (KE_SNAP.DEPT_KPIS[KE_DEPT]=KE_SNAP.DEPT_KPIS[KE_DEPT]||[]).push({id:newid,label:'New KPI',weight:0,target:100,lowerIsBetter:false,unit:'%',method:''});
+  KE_SNAP.KPI_INPUTS[KE_DEPT]=KE_SNAP.KPI_INPUTS[KE_DEPT]||{};
+  KE_SNAP.KPI_INPUTS[KE_DEPT][newid]={f:[['Value','%']],fx:'direct'};
+  KE_SNAP.KPI_GUIDE[KE_DEPT]=KE_SNAP.KPI_GUIDE[KE_DEPT]||{};
+  KE_SNAP.KPI_GUIDE[KE_DEPT][newid]={src:'',calc:'',rem:'\u2191 Higher = Better'};
+  ceoKpiEdit();}
+function keDelKpi(i){keHarvest();const kpis=KE_SNAP.DEPT_KPIS[KE_DEPT];const k=kpis[i];if(!k)return;
+  if(!confirm('Delete KPI "'+k.label+'" from '+FISCAL_MONTHS[KE_FROM]+' onward? Earlier months keep it.'))return;
+  kpis.splice(i,1);ceoKpiEdit();}
+function keAddDept(){keHarvest();
+  const name=document.getElementById('ke_newdept').value.trim();if(!name){keMsg('Enter a department name.',false);return;}
+  const key=name.replace(/[^A-Za-z0-9]/g,'')||('Dept'+Date.now());
+  if(KE_SNAP.DEPARTMENTS.find(d=>d.key===key)){keMsg('A similar department already exists.',false);return;}
+  KE_SNAP.DEPARTMENTS.push({key:key,name:name,icon:'\ud83c\udfe2'});
+  KE_SNAP.DEPT_KPIS[key]=[{id:key.toLowerCase()+'1',label:'New KPI',weight:100,target:100,lowerIsBetter:false,unit:'%',method:''}];
+  KE_SNAP.KPI_INPUTS[key]={};KE_SNAP.KPI_INPUTS[key][key.toLowerCase()+'1']={f:[['Value','%']],fx:'direct'};
+  KE_SNAP.KPI_GUIDE[key]={};KE_SNAP.KPI_GUIDE[key][key.toLowerCase()+'1']={src:'',calc:'',rem:'\u2191 Higher = Better'};
+  KE_DEPT=key;ceoKpiEdit();}
+function keSaveAll(){
+  keHarvest();
+  // weight check (warn only)
+  const wt=(KE_SNAP.DEPT_KPIS[KE_DEPT]||[]).reduce((a,k)=>a+(+k.weight||0),0);
+  saveCfgVersion(KE_FROM,KE_SNAP);
+  addLog({dept:KE_DEPT,month:FISCAL_MONTHS[KE_FROM],by:session().name,action:'KPI CONFIG',detail:'KPI setup updated, effective '+FISCAL_MONTHS[KE_FROM]+' onward'});
+  clearDirty();
+  keMsg((wt===100?'\u2705 Saved \u2014 weights total 100.':'\u2705 Saved. \u26a0\ufe0f '+(getDept(KE_DEPT)||{}).name+' weights total '+wt+' (recommended 100).')+' Applies from '+FISCAL_MONTHS[KE_FROM]+' onward; earlier months unchanged.',wt===100);
+  ceoKpiEditRefreshVersionsOnly();
+}
+function ceoKpiEditRefreshVersionsOnly(){/* keep form; versions list will refresh next open */}
+function keDelVersion(fromMi){
+  if(!confirm('Delete the KPI setup version effective from '+FISCAL_MONTHS[fromMi]+'? Months will fall back to the previous setup.'))return;
+  deleteCfgVersion(fromMi);
+  addLog({dept:'\u2014',month:FISCAL_MONTHS[fromMi],by:session().name,action:'KPI CONFIG',detail:'Deleted KPI setup version (from '+FISCAL_MONTHS[fromMi]+')'});
+  KE_SNAP=null;clearDirty();ceoKpiEdit();
+}
+function keResetAll(){
+  if(!confirm('Reset ALL KPI setup versions to the original built-in default for every month? Data entries are NOT deleted.'))return;
+  resetConfig();KE_SNAP=null;KE_FROM=null;KE_DEPT=null;clearDirty();ceoKpiEdit();
+}
+
+/* =================================================================
+   CEO/DIRECTOR — EXCEL IMPORT / EXPORT
+   ================================================================= */
+function ceoDataIO(){
+  const C=document.getElementById('ceoContent');
+  C.innerHTML='<div class="pstrip"><div><div class="lbl">Excel Import / Export</div><div class="big">Download &amp; Upload KPI Data</div></div></div>'+
+   '<div class="card" style="margin-bottom:18px"><div class="ch"><div class="ct">⬇️ Export to Excel</div></div><div class="cb">'+
+     '<p style="font-size:13px;color:var(--mist);margin-bottom:14px">Download all submitted KPI data (every department × month) as an Excel workbook — one row per KPI value, plus a Scores summary sheet.</p>'+
+     '<button class="bsave" onclick="exportExcel()">⬇️ Download Excel (.xlsx)</button>'+
+   '</div></div>'+
+   '<div class="card"><div class="ch"><div class="ct">⬆️ Import from Excel</div></div><div class="cb">'+
+     '<p style="font-size:13px;color:var(--mist);margin-bottom:14px">Upload an Excel file in the same format as the export (Dept, Month, KPI raw inputs). First download the template, fill it, and upload here. Existing months stay protected unless you tick overwrite.</p>'+
+     '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">'+
+       '<button class="bout" style="background:#eef1f0;color:var(--mist);border:1px solid var(--line)" onclick="exportTemplate()">📄 Download Blank Template</button>'+
+       '<label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" id="io_overwrite"/> Overwrite existing months</label>'+
+     '</div>'+
+     '<div style="margin-top:14px"><input type="file" id="io_file" accept=".xlsx,.xls" style="font-family:inherit"/></div>'+
+     '<button class="bsave" style="margin-top:12px" onclick="importExcel()">⬆️ Import File</button>'+
+     '<div id="io_msg" style="display:none;margin-top:12px;padding:10px 14px;border-radius:8px;font-size:13px"></div>'+
+   '</div></div>';
+}
+function ioMsg(t,ok){const e=document.getElementById('io_msg');if(!e)return;e.style.display='block';e.textContent=t;e.style.background=ok?'#e7f5ee':'#fbe9e5';e.style.color=ok?'var(--green)':'var(--red)';}
+
+function buildRows(blankOnly){
+  // one row per (dept, month) with raw input columns flattened
+  const rows=[];
+  DEPARTMENTS.forEach(function(d){
+    FISCAL_MONTHS.forEach(function(mn,mi){
+      const meta=getMeta(d.key,mi);
+      if(blankOnly){ if(mi!==0 && !meta) {} }
+      const data=getData(d.key,mi);
+      const row={Department:d.name,DeptKey:d.key,Month:mn};
+      kpisFor(d.key,mi).forEach(function(k){
+        const spec=inputsFor(d.key,mi)[k.id]||{f:[[k.label,k.unit]]};
+        const rec=data[k.id];const raw=(rec&&rec.r)?rec.r:[];
+        spec.f.forEach(function(fld,fi){ row[k.id+' | '+fld[0]]= (raw[fi]!==undefined?raw[fi]:''); });
+      });
+      if(!blankOnly){ if(meta){ rows.push(row);} }
+      else { if(mi===0) rows.push(row); }
+    });
+  });
+  return rows;
+}
+function exportExcel(){
+  if(typeof XLSX==='undefined'){ioMsg&&ioMsg('Excel library still loading, try again in a moment.',false);return;}
+  const wb=XLSX.utils.book_new();
+  // Data sheet (raw inputs)
+  const rows=buildRows(false);
+  const ws=XLSX.utils.json_to_sheet(rows.length?rows:[{Department:'(no data yet)'}]);
+  XLSX.utils.book_append_sheet(wb,ws,'KPI Raw Data');
+  // Scores sheet
+  const srows=[];
+  DEPARTMENTS.forEach(function(d){const r={Department:d.name};FISCAL_MONTHS.forEach(function(mn,mi){r[mn]=getMeta(d.key,mi)?deptScore(d.key,getData(d.key,mi),mi):'';});srows.push(r);});
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(srows),'Scores by Month');
+  XLSX.writeFile(wb,'Cassidy_KPI_'+CURRENT_FY.replace(/ /g,'_')+'.xlsx');
+}
+function exportTemplate(){
+  if(typeof XLSX==='undefined'){ioMsg('Excel library still loading, try again in a moment.',false);return;}
+  const wb=XLSX.utils.book_new();
+  const rows=buildRows(true); // April rows as a guide (your seeded data)
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),'Template');
+  XLSX.writeFile(wb,'Cassidy_KPI_Template.xlsx');
+}
+function importExcel(){
+  const f=document.getElementById('io_file').files[0];
+  if(!f){ioMsg('Choose an Excel file first.',false);return;}
+  const overwrite=document.getElementById('io_overwrite').checked;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const wb=XLSX.read(e.target.result,{type:'binary'});
+      const ws=wb.Sheets[wb.SheetNames[0]];
+      const rows=XLSX.utils.sheet_to_json(ws,{defval:''});
+      let imported=0,skipped=0;
+      rows.forEach(function(row){
+        const deptKey=row.DeptKey||(DEPARTMENTS.find(d=>d.name===row.Department)||{}).key;
+        const mi=FISCAL_MONTHS.indexOf(row.Month);
+        if(!deptKey||mi<0)return;
+        if(getMeta(deptKey,mi)&&!overwrite){skipped++;return;}
+        const data={};
+        kpisFor(deptKey,mi).forEach(function(k){
+          const spec=inputsFor(deptKey,mi)[k.id]||{f:[[k.label,k.unit]]};
+          const raw=spec.f.map(function(fld){var col=k.id+' | '+fld[0];var val=row[col];return (val===''||val===undefined)?0:parseFloat(val)||0;});
+          data[k.id]={r:raw,v:computeKpiValue(deptKey,k.id,raw,mi)};
+        });
+        const sc=deptScore(deptKey,data,mi);
+        saveDataRec(deptKey,mi,data,{savedAt:new Date().toISOString(),by:session().name+' (Excel import)',score:sc,summary:{ach:'',dev:'',root:'',risk:'',sup:''},edited:!!getMeta(deptKey,mi)});
+        addLog({dept:deptKey,month:FISCAL_MONTHS[mi],mi:mi,by:session().name,action:'EXCEL IMPORT',detail:'Imported from Excel, score '+sc,score:sc});
+        imported++;
+      });
+      ioMsg('✅ Imported '+imported+' rows. '+(skipped?skipped+' existing month(s) skipped (tick overwrite to replace).':''),true);
+    }catch(err){ioMsg('⚠️ Could not read file: '+err.message,false);}
+  };
+  reader.readAsBinaryString(f);
+}
+
+/* =================================================================
+   TINY SVG CHART HELPERS (no external lib)
+   ================================================================= */
+function barChartSVG(labels,values,opts){
+  opts=opts||{};const W=opts.w||640,H=opts.h||220,pad=30,bw=(W-pad*2)/values.length;
+  const max=opts.max||Math.max(100,Math.max.apply(null,values.concat([1])));
+  let bars='';
+  values.forEach(function(v,i){
+    const h=Math.max(0,(v/max)*(H-pad*2));const x=pad+i*bw+bw*0.15;const y=H-pad-h;const w=bw*0.7;
+    const col=opts.colorFn?opts.colorFn(v):'#9d3d63';
+    bars+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+col+'"><title>'+labels[i]+': '+v+'</title></rect>';
+    bars+='<text x="'+(x+w/2)+'" y="'+(y-4)+'" font-size="9" text-anchor="middle" fill="#6b7d87">'+(v||'')+'</text>';
+    bars+='<text x="'+(x+w/2)+'" y="'+(H-pad+12)+'" font-size="9" text-anchor="middle" fill="#6b7d87">'+labels[i]+'</text>';
+  });
+  // gridline at 100
+  return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto">'+
+    '<line x1="'+pad+'" y1="'+(H-pad)+'" x2="'+(W-pad)+'" y2="'+(H-pad)+'" stroke="#e2e8e6"/>'+bars+'</svg>';
+}
+function bandColor(v){return v>=85?'#2e9e6b':v>=70?'#e0992f':v>0?'#d4593f':'#e2e8e6';}
+
+/* ---------- BOOT ---------- */
+(async function boot(){
+  lsLoadCache();
+  if(CLOUD_ON){
+    setSync('sync');
+    await cloudRefresh();
+    setSync(CLOUD_READY?'ok':'err');
+    startPoller();
+  } else {
+    setSync('off');
+  }
+  loadConfig();       // apply any CEO/Director edits to the KPI model
+  seedAprilOnce();    // load your uploaded April data once
+  route();
+})();
+</script>
+</body>
+</html>
